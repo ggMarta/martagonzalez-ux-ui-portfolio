@@ -1,0 +1,11 @@
+arbol-final.png
+arbol-inicial.png
+arbol-postits.png
+componentes.png
+dashboard-agencia.png
+mis-tareas-creador.png
+pantallas-finales.png
+sesion-cliente.png
+version-anterior-tarea.png
+version-anterior.png
+wireframes.png

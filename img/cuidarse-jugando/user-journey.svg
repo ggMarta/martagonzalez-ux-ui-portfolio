@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="640" viewBox="0 0 846 640">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB6EC"/><stop offset="1" stop-color="#CDEAF8"/></linearGradient><linearGradient id="pk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E35FC4"/><stop offset=".55" stop-color="#F59AB0"/><stop offset="1" stop-color="#F3DF62"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4FD1C5"/><stop offset="1" stop-color="#62CF78"/></linearGradient><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#33407A" flood-opacity="0.12"/></filter><linearGradient id="emo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E35FC4"/><stop offset=".4" stop-color="#F3B33D"/><stop offset="1" stop-color="#62CF78"/></linearGradient></defs>
+<rect width="846" height="640" fill="url(#bg)"/>
+<text x="36.0" y="44.0" font-family="Outfit, Avenir Next, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start" letter-spacing="1.6">USER JOURNEY · MARCOS, 11 AÑOS</text>
+<text x="36.0" y="84.0" font-family="Outfit, Avenir Next, sans-serif" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="start" letter-spacing="0">El recreo en el colegio</text>
+<rect x="128.0" y="110.0" width="161.5" height="38.0" rx="10" fill="url(#pk)"/>
+<text x="208.8" y="135.0" font-family="Outfit, Avenir Next, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">Alerta</text>
+<rect x="301.5" y="110.0" width="161.5" height="38.0" rx="10" fill="url(#pk)"/>
+<text x="382.2" y="135.0" font-family="Outfit, Avenir Next, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">Registro</text>
+<rect x="475.0" y="110.0" width="161.5" height="38.0" rx="10" fill="url(#gr)"/>
+<text x="555.8" y="135.0" font-family="Outfit, Avenir Next, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">Acción</text>
+<rect x="648.5" y="110.0" width="161.5" height="38.0" rx="10" fill="url(#gr)"/>
+<text x="729.2" y="135.0" font-family="Outfit, Avenir Next, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">Desenlace</text>
+<rect x="128.0" y="160.0" width="682.0" height="170.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="36.0" y="249.0" font-family="Outfit, Avenir Next, sans-serif" font-size="10.5" font-weight="600" fill="#5A6180" text-anchor="start" letter-spacing="1">EMOCIÓN</text>
+<path d="M144 190.0 L794 190.0" stroke="#E6EAF5" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M144 245.0 L794 245.0" stroke="#E6EAF5" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M144 300.0 L794 300.0" stroke="#E6EAF5" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M208.8 265.1 C 295.5 265.1, 295.5 245.9, 382.2 245.9 C 469.0 245.9, 469.0 223.7, 555.8 223.7 C 642.5 223.7, 642.5 203.7, 729.2 203.7" stroke="url(#emo)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="208.8" cy="265.1" r="24" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="208.8" y="276.1" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif" font-size="30" text-anchor="middle">😣</text>
+<text x="208.8" y="309.1" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="600" fill="#1F2340" text-anchor="middle" letter-spacing="0">Vergüenza</text>
+<circle cx="382.2" cy="245.9" r="24" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="382.2" y="256.9" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif" font-size="30" text-anchor="middle">😬</text>
+<text x="382.2" y="289.9" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="600" fill="#1F2340" text-anchor="middle" letter-spacing="0">Nervios</text>
+<circle cx="555.8" cy="223.7" r="24" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="555.8" y="234.7" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif" font-size="30" text-anchor="middle">🙂</text>
+<text x="555.8" y="267.7" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="600" fill="#1F2340" text-anchor="middle" letter-spacing="0">Más tranquilo</text>
+<circle cx="729.2" cy="203.7" r="24" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="729.2" y="214.7" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif" font-size="30" text-anchor="middle">😄</text>
+<text x="729.2" y="247.7" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="600" fill="#1F2340" text-anchor="middle" letter-spacing="0">Contento</text>
+<text x="36.0" y="435.5" font-family="Outfit, Avenir Next, sans-serif" font-size="10.5" font-weight="600" fill="#5A6180" text-anchor="start" letter-spacing="1">QUÉ PASA</text>
+<rect x="128.0" y="342.0" width="161.5" height="179.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="142.0" y="368.0" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">En mitad del recreo,</text>
+<text x="142.0" y="386.9" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">nota que el móvil</text>
+<text x="142.0" y="405.8" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">vibra por una</text>
+<text x="142.0" y="424.7" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">subida de glucosa.</text>
+<rect x="142.0" y="475.0" width="128.5" height="28" rx="8" fill="#E7ECFB"/>
+<text x="153.0" y="493.5" font-family="Outfit, Avenir Next, sans-serif" font-size="11.5" font-weight="600" fill="#5B6FD8" text-anchor="start" letter-spacing="0">Vibración del móvil</text>
+<rect x="301.5" y="342.0" width="161.5" height="179.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="315.5" y="368.0" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">Saca el móvil con</text>
+<text x="315.5" y="386.9" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">naturalidad y abre</text>
+<text x="315.5" y="405.8" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">la app, que trata la</text>
+<text x="315.5" y="424.7" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">alerta con calma y</text>
+<text x="315.5" y="443.6" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">sin tecnicismos.</text>
+<rect x="315.5" y="475.0" width="133.5" height="28" rx="8" fill="#E7ECFB"/>
+<text x="326.5" y="493.5" font-family="Outfit, Avenir Next, sans-serif" font-size="11.5" font-weight="600" fill="#5B6FD8" text-anchor="start" letter-spacing="0">Inicio modo paciente</text>
+<rect x="475.0" y="342.0" width="161.5" height="179.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="489.0" y="368.0" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">Sigue los pasos</text>
+<text x="489.0" y="386.9" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">guiados, se pone la</text>
+<text x="489.0" y="405.8" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">dosis y elige con un</text>
+<text x="489.0" y="424.7" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">sticker cómo se</text>
+<text x="489.0" y="443.6" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">siente.</text>
+<rect x="489.0" y="475.0" width="127.3" height="28" rx="8" fill="#E7ECFB"/>
+<text x="500.0" y="493.5" font-family="Outfit, Avenir Next, sans-serif" font-size="11.5" font-weight="600" fill="#5B6FD8" text-anchor="start" letter-spacing="0">Cálculo de la dosis</text>
+<rect x="648.5" y="342.0" width="161.5" height="179.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="662.5" y="368.0" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">Guarda el móvil y</text>
+<text x="662.5" y="386.9" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">vuelve a jugar sin</text>
+<text x="662.5" y="405.8" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">haber perdido el</text>
+<text x="662.5" y="424.7" font-family="Outfit, Avenir Next, sans-serif" font-size="13.5" font-weight="400" fill="#1F2340" text-anchor="start" letter-spacing="0">recreo.</text>
+<rect x="662.5" y="475.0" width="124.1" height="28" rx="8" fill="#E7ECFB"/>
+<text x="673.5" y="493.5" font-family="Outfit, Avenir Next, sans-serif" font-size="11.5" font-weight="600" fill="#5B6FD8" text-anchor="start" letter-spacing="0">Mensaje de ánimo</text>
+<text x="36.0" y="574.5" font-family="Outfit, Avenir Next, sans-serif" font-size="10.5" font-weight="600" fill="#5A6180" text-anchor="start" letter-spacing="1">RIESGO</text>
+<rect x="128.0" y="533.0" width="161.5" height="75.0" rx="10" fill="#FFF1F7"/>
+<text x="142.0" y="554.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">Que sus amigos le</text>
+<text x="142.0" y="571.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">miren con lástima.</text>
+<rect x="301.5" y="533.0" width="161.5" height="75.0" rx="10" fill="#FFF1F7"/>
+<text x="315.5" y="554.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">Que la app le pida</text>
+<text x="315.5" y="571.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">demasiados pasos.</text>
+<rect x="475.0" y="533.0" width="161.5" height="75.0" rx="10" fill="#FFF1F7"/>
+<text x="489.0" y="554.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">Un lenguaje médico</text>
+<text x="489.0" y="571.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">que le resulte hostil.</text>
+<rect x="648.5" y="533.0" width="161.5" height="75.0" rx="10" fill="#FFF1F7"/>
+<text x="662.5" y="554.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">Sentirse diferente por</text>
+<text x="662.5" y="571.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">culpa de la</text>
+<text x="662.5" y="588.0" font-family="Outfit, Avenir Next, sans-serif" font-size="12.5" font-weight="400" fill="#A23A86" text-anchor="start" letter-spacing="0">tecnología.</text>
+</svg>

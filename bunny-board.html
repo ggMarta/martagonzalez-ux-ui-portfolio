@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunny Board · Marta González</title>
+<meta name="description" content="Caso de estudio: rediseño de la plataforma SaaS Bunny Board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ================= PÁGINAS DE PROYECTO ================= */
+:root{
+  --bg:#1A1A1A;
+  --panel:#111111;
+  --text:#EDEAE4;
+  --muted:#8C8A86;
+  --pink:#E2457F;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Jost',system-ui,sans-serif;
+  --gap:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--panel);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;font-weight:300}
+a{color:inherit}
+img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+/* Dos columnas: texto a la izquierda, imágenes a la derecha */
+.case{display:grid;grid-template-columns:minmax(320px,1fr) 2fr;min-height:100vh}
+.case__row{display:contents}
+.txt{background:var(--bg);padding:0 clamp(28px,4vw,64px) 64px;}
+.vis{padding:var(--gap) var(--gap) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-content:start}
+.vis > *{grid-column:span 2}
+.vis > .half{grid-column:span 1}
+
+/* Cabecera */
+.back{display:inline-flex;align-items:center;gap:8px;margin:28px 0 0;font-size:15px;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--text)}
+.case__title{font-family:var(--sans);font-weight:300;font-size:clamp(30px,3vw,42px);letter-spacing:.5px;line-height:1.1;margin:72px 0 10px;text-transform:uppercase}
+.case__tags{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 28px;line-height:1.6}
+.case__intro{max-width:52ch;margin:0 0 56px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;max-width:560px;margin-bottom:40px}
+.meta dt{font-family:var(--mono);font-size:12px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.meta dd{margin:0;font-size:14.5px}
+.badge{display:inline-block;background:var(--pink);color:#fff;font-weight:400;font-size:13.5px;padding:8px 18px;border-radius:999px;margin:0 0 28px}
+
+/* Secciones */
+.sec{padding-top:56px}
+.sec__label{font-family:var(--mono);font-size:12.5px;letter-spacing:.8px;color:var(--pink);text-transform:uppercase;margin:0 0 18px}
+.sec__title{font-family:var(--sans);font-weight:400;font-size:clamp(19px,1.7vw,23px);line-height:1.3;margin:0 0 16px}
+.txt p{max-width:56ch;margin:0 0 14px;font-size:14.5px}
+.question{font-weight:400;font-size:clamp(17px,1.5vw,20px)!important;line-height:1.35;margin-top:22px!important}
+.txt ul{margin:6px 0 16px;padding-left:18px;font-size:14.5px;max-width:56ch}
+.txt li{margin:4px 0}
+.txt h4{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+
+/* Siguiente / anterior */
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid #2E2E2E;font-family:var(--mono);font-size:12.5px;letter-spacing:.6px;text-transform:uppercase}
+.pager a{text-decoration:none;padding:6px 0}
+.pager a:hover{color:var(--pink)}
+
+/* Huecos de imagen (mientras no esté la imagen) */
+.ph{position:relative;background:#222;overflow:hidden}
+.ph img{position:relative;z-index:1}
+.ph__label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;font-family:var(--mono);font-size:12px;color:#7A7874}
+.ph__label b{font-weight:400;color:#B5B1AA;font-family:var(--sans);font-size:15px}
+.ph--169{aspect-ratio:16/10}.ph--43{aspect-ratio:4/3}.ph--sq{aspect-ratio:1/1}.ph--wide{aspect-ratio:21/9}
+.ph.has-img{aspect-ratio:auto;background:none}
+.ph.has-img .ph__label{display:none}
+.cap{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:8px 2px 0;letter-spacing:.3px}
+
+/* Paneles de datos */
+.panel{padding:28px;color:#1E1E2E}
+.panel__label{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin:0 0 16px;color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;border-radius:14px;padding:22px 22px 24px;font-family:var(--sans);font-size:14px;line-height:1.45;font-weight:400}
+.stat b{display:block;font-weight:500;font-size:clamp(34px,3.4vw,50px);line-height:1;margin-bottom:12px}
+.panel--tfm{background:linear-gradient(160deg,#A3B1EA,#C4CDF4)}
+.panel--tfm .stat b{color:#5257D8}
+.panel--tfm .stat:first-child{background:linear-gradient(120deg,#D35FB3,#F0B98A 70%,#F4DE7A);color:#fff}
+.panel--tfm .stat:first-child b{color:#fff}
+.panel--bb{background:#ECEBF7}
+.panel--bb .panel__label{color:#4A4A6A}
+.panel--bb .stat b{color:#6E5CF0}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.verdict .stat b{font-size:13px;letter-spacing:.6px;margin-bottom:6px;color:#5257D8}
+.verdict .stat i{font-style:normal;display:block;font-size:22px;margin-bottom:6px}
+.notes{list-style:none;counter-reset:n;margin:0;padding:18px 20px;background:#1F1F1F;font-size:13.5px;display:grid;gap:10px}
+.notes li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.notes li::before{content:counter(n);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;font-family:var(--mono);font-size:11.5px}
+.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.fixes{background:#1F1F1F;padding:20px 22px;font-size:14px;display:grid;gap:10px}
+.fixes span{color:var(--muted)}
+
+/* Vídeo */
+.video{position:relative;background:#071530;cursor:pointer}
+.video video{aspect-ratio:16/9;object-fit:cover;background:#071530}
+.video__hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(220,220,230,.85);color:#1E1E1E;font-size:12.5px;padding:7px 16px;border-radius:999px;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.video.is-playing .video__hint{opacity:0}
+
+/* Galería (Sione y Grassroots): el texto se queda fijo mientras bajan las imágenes */
+.case--gallery .txt{position:sticky;top:0;height:100vh;overflow:auto;scrollbar-width:thin}
+.case--gallery .vis{padding-bottom:var(--gap)}
+
+/* Entrada suave */
+.fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.fade.is-in{opacity:1;transform:none}
+
+/* Móvil: una columna, el texto de cada sección y debajo sus imágenes */
+@media (max-width:600px){
+  .case{display:block}
+  .case__row{display:block}
+  .txt{padding:0 22px 8px}
+  .vis{padding:16px 0 8px}
+  .vis > .half{grid-column:span 2}
+  .case--gallery .txt{position:static;height:auto}
+  .case__title{margin-top:40px}
+  .stats,.verdict{grid-template-columns:1fr}
+  .panel{padding:20px}
+  .pager{margin:32px 0 24px}
+}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+.case--gallery .txt{align-self:start}
+
+/* Anterior / Siguiente: fijos abajo en la columna del texto.
+   Se esconden mientras haces scroll y vuelven al parar o al llegar al final. */
+.pnav{position:fixed;left:0;bottom:0;z-index:20;width:max(320px,33.333vw);display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px clamp(20px,2vw,28px) 22px;background:linear-gradient(transparent,var(--bg) 35%);transition:opacity .35s ease,transform .35s ease}
+.pnav.is-away{opacity:0;transform:translateY(24px);pointer-events:none}
+.pnav a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 28px 0 32px;border-radius:999px;background:#F5F5F5;color:#111;text-decoration:none;font-family:var(--sans);font-weight:400;font-size:17px;transition:background .2s}
+.pnav a:last-child{padding:0 32px 0 28px}
+.pnav a:hover{background:#fff}
+.pnav .tri{font-size:12px;color:#C4C4C4;transition:color .2s,transform .2s}
+.pnav a:hover .tri{color:#111}
+.pnav a:first-child:hover .tri{transform:translateX(-3px)}
+.pnav a:last-child:hover .tri{transform:translateX(3px)}
+.txt{padding-bottom:120px}
+@media (max-width:600px){.pnav{width:100%;gap:10px;padding:14px 16px 16px}.pnav a{min-height:50px;padding:0 20px;font-size:16px}.pnav a:last-child{padding:0 20px}}
+/* Imágenes muy altas (árboles, pantallas de móvil): no más altas que la pantalla */
+.ph.has-img{background:#1C1C1C;display:flex;justify-content:center;align-items:center}
+.ph.has-img img{width:auto;max-width:100%;max-height:88vh}
+
+</style>
+</head>
+<body>
+<main class="case">
+<div class="case__row">
+<div class="txt">
+  <a class="back" href="index.html"><span aria-hidden="true">‹</span> Home</a>
+  <h1 class="case__title">Bunny Board</h1>
+  <p class="case__tags">#CardSorting #ArquitecturaDeInformación<br>#Rediseño #UX/UI</p>
+  <p class="case__intro">Rediseño de una plataforma SaaS que conecta a agencias con los creadores de contenido que gestionan: nueva arquitectura de información y una experiencia distinta para cada tipo de usuario.</p>
+  <dl class="meta"><div><dt>Mi papel</dt><dd>Diseñadora UX/UI, sola en todo el proyecto</dd></div><div><dt>Herramientas</dt><dd>Figma, UXtweak</dd></div><div><dt>Proyecto</dt><dd>Freelance · mar. – may. 2026 · en implementación</dd></div><div><dt>Plataformas</dt><dd>Web y móvil</dd></div></dl><section class="sec"><p class="sec__label">01 · El punto de partida</p><h2 class="sec__title">Una plataforma que funcionaba, pero desordenada</h2><p>Bunny Board conecta agencias con los creadores de contenido que gestionan: las agencias asignan tareas y los creadores entregan. La plataforma ya estaba en el mercado, pero había crecido sin orden, y el cliente quería además un aspecto más moderno.</p><p class="question">¿Cómo ordenar una plataforma con dos usuarios tan distintos sin que ninguno se pierda?</p></section>
+</div>
+<div class="vis">
+<figure class="ph ph--169" style="margin:0"><img src="img/bunny-board-portada.png" alt="Bunny Board en un portátil y un móvil" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Portada: portátil + móvil</b>img/bunny-board-portada.png</span></figure><figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/version-anterior.png" alt="Versión anterior: inicio de la agencia" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Versión anterior: inicio de la agencia</b>img/bunny-board/version-anterior.png</span></figure><ol class="notes"><li>"Create Request" aparece en el menú y repetido en cada creador: varios caminos para lo mismo.</li><li>Solo hay datos por persona: no hay una vista general del trabajo pendiente ni de la actividad reciente.</li><li>El menú separa cosas relacionadas: el creador de guiones va aparte de las solicitudes y los precios son una sección principal.</li></ol><figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/version-anterior-tarea.png" alt="Versión anterior: crear una tarea" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Versión anterior: crear una tarea</b>img/bunny-board/version-anterior-tarea.png</span></figure><ol class="notes"><li>Solo se puede asignar la tarea a una persona: para enviarla a varios creadores hay que repetirla una y otra vez.</li><li>El título y la descripción se rellenan aquí, en la plantilla y otra vez en el guion.</li></ol>
+</div>
+</div>
+<div class="case__row">
+<div class="txt">
+<section class="sec"><p class="sec__label">02 · Investigación</p><h2 class="sec__title">Un card sorting para cada usuario</h2><p>Agencias y creadores usan la plataforma de forma muy distinta, así que preparé uno para cada perfil en UXtweak.</p><p>Respondieron 5 agencias; ninguno de los 6 creadores que lo abrieron lo terminó, así que su estructura la basé en mi propio análisis.</p></section>
+</div>
+<div class="vis">
+<div class="panel panel--bb"><p class="panel__label">Card sorting</p><div class="stats"><div class="stat"><b>5</b>agencias en un card sorting híbrido: partían de categorías propuestas y podían crear otras</div><div class="stat"><b>0 de 6</b>creadores terminaron el card sorting abierto</div></div></div><div class="panel panel--bb"><p class="panel__label">Lo que dijeron las agencias</p><div class="stats"><div class="stat"><b>4 de 5</b>pusieron "Ver estado de solicitudes" en Gestión de contenido</div><div class="stat"><b>4 de 5</b>agruparon "Invitar miembros" en Equipo</div><div class="stat"><b>4 de 5</b>pusieron "Organizar carpetas" en Bóveda</div><div class="stat"><b>2 de 5</b>coincidieron con "Plantillas": la tarjeta más confusa</div></div></div>
+</div>
+</div>
+<div class="case__row">
+<div class="txt">
+<section class="sec"><p class="sec__label">03 · Hallazgos</p><h2 class="sec__title">Lo que necesitaba cada uno</h2><p>Completé el card sorting con una sesión en la que el cliente me enseñó cómo trabajan las agencias. Ahí aparecieron necesidades que ningún gráfico mostraba, como enviar la misma tarea a varios creadores a la vez.</p><ul><li>¿Qué tienen que hacer hoy? Eso va primero.</li><li>La relación con la agencia no se usa a diario, así que puede ir dentro del perfil.</li><li>Las plantillas sirven para mandar la misma tarea a varios creadores.</li><li>Título y descripción, una sola vez: en la tarea.</li></ul></section>
+</div>
+<div class="vis">
+<figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/sesion-cliente.png" alt="Hallazgos de la sesión con el cliente" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Hallazgos de la sesión con el cliente</b>img/bunny-board/sesion-cliente.png</span></figure>
+</div>
+</div>
+<div class="case__row">
+<div class="txt">
+<section class="sec"><p class="sec__label">04 · Arquitectura</p><h2 class="sec__title">De 9 secciones a 6</h2><p>Reorganicé la navegación de las agencias a partir de los grupos en los que más coincidieron, con un botón fijo para crear solicitudes en vez de tres accesos distintos.</p><p>En la de los creadores pasé de 5 secciones a 4: quité las tareas repetidas, metí el guion dentro de cada tarea y llevé la agencia al perfil.</p><p>Además, el cliente decidió quitar los estados de "cambios" y "aprobadas": equilibrar usuarios y negocio también es diseñar.</p></section>
+</div>
+<div class="vis">
+<figure class="ph ph--43 half" style="margin:0"><img src="img/bunny-board/arbol-inicial.png" alt="Antes: árbol inicial" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Antes: árbol inicial</b>img/bunny-board/arbol-inicial.png</span></figure><figure class="ph ph--43 half" style="margin:0"><img src="img/bunny-board/arbol-postits.png" alt="Tras el card sorting: árbol con post-its" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Tras el card sorting: árbol con post-its</b>img/bunny-board/arbol-postits.png</span></figure><figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/arbol-final.png" alt="Versión final: árbol final" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Versión final: árbol final</b>img/bunny-board/arbol-final.png</span></figure>
+</div>
+</div>
+<div class="case__row">
+<div class="txt">
+<section class="sec"><p class="sec__label">05 · Interfaz</p><h2 class="sec__title">Más limpia y coherente</h2><p>Pasé de los wireframes a la alta fidelidad con una pequeña librería de componentes (estados de tarea, botones y avisos) para que la web y el móvil fueran coherentes y desarrollo pudiera reutilizarlos.</p></section>
+</div>
+<div class="vis">
+<figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/wireframes.png" alt="Wireframes" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Wireframes</b>img/bunny-board/wireframes.png</span></figure><figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/pantallas-finales.png" alt="Las mismas pantallas, finales" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Las mismas pantallas, finales</b>img/bunny-board/pantallas-finales.png</span></figure><figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/componentes.png" alt="Guía de estilos y componentes" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Guía de estilos y componentes</b>img/bunny-board/componentes.png</span></figure>
+</div>
+</div>
+<div class="case__row">
+<div class="txt">
+<section class="sec"><p class="sec__label">06 · Resultado</p><h2 class="sec__title">Ya en desarrollo</h2><p>El cliente quedó muy satisfecho con el rediseño. Me llevo dos aprendizajes: pactar el alcance y las rondas de cambios desde el principio, y que con usuarios poco motivados funciona mejor algo corto, como entrevistas rápidas.</p></section>
+</div>
+<div class="vis">
+<figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/dashboard-agencia.png" alt="Dashboard de la agencia (web)" loading="lazy"><span class="ph__label" aria-hidden="true"><b>Dashboard de la agencia (web)</b>img/bunny-board/dashboard-agencia.png</span></figure><figure class="ph ph--169" style="margin:0"><img src="img/bunny-board/mis-tareas-creador.png" alt=""Mis tareas" del creador (móvil)" loading="lazy"><span class="ph__label" aria-hidden="true"><b>"Mis tareas" del creador (móvil)</b>img/bunny-board/mis-tareas-creador.png</span></figure>
+</div>
+</div>
+<nav class="pnav" id="pnav" aria-label="Otros proyectos"><a href="cuidarse-jugando.html" title="Cuidarse jugando" aria-label="Proyecto anterior: Cuidarse jugando">Anterior <span class="tri" aria-hidden="true">◀</span></a><a href="sione.html" title="Sione" aria-label="Proyecto siguiente: Sione"><span class="tri" aria-hidden="true">▶</span> Siguiente</a></nav>
+</main>
+<script>
+/* Las imágenes que aún no existen muestran un hueco con su nombre de archivo */
+document.querySelectorAll('.ph img').forEach(img => {
+  const ok = () => img.closest('.ph').classList.add('has-img');
+  const ko = () => img.remove();
+  if (img.complete) { img.naturalWidth ? ok() : ko(); }
+  else { img.addEventListener('load', ok); img.addEventListener('error', ko); }
+});
+/* Vídeo: se reproduce o se pausa al pulsarlo */
+document.querySelectorAll('.video').forEach(box => {
+  const v = box.querySelector('video');
+  box.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+  box.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); box.click(); } });
+  v.addEventListener('play', () => box.classList.add('is-playing'));
+  v.addEventListener('pause', () => box.classList.remove('is-playing'));
+});
+/* Anterior / Siguiente: se esconden al hacer scroll y aparecen al parar o al llegar al final */
+(function(){
+  const nav = document.getElementById('pnav');
+  let t;
+  const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  addEventListener('scroll', () => {
+    if (atEnd()) { nav.classList.remove('is-away'); clearTimeout(t); return; }
+    nav.classList.add('is-away');
+    clearTimeout(t);
+    t = setTimeout(() => nav.classList.remove('is-away'), 700);
+  }, { passive: true });
+  nav.addEventListener('focusin', () => nav.classList.remove('is-away'));
+})();
+/* Aparición suave de las imágenes */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.vis > *').forEach(el => { el.classList.add('fade'); io.observe(el); });
+}
+</script>
+</body>
+</html>
