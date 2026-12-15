@@ -1079,3 +1079,123 @@ html.theme-anim,html.theme-anim *{transition:background-color .35s ease,color .3
 /* flechas dibujadas (SVG) en vez de caracteres, para que se vean bien en cualquier navegador */
 .mbtn__ar svg,.pv__fb i svg,.pv__back i svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 .mbtn__ar{color:#fff !important}
+/* botón de modo: solo el icono, con el mismo estilo que ES / EN */
+.mtheme{all:unset;display:inline-grid;place-items:center;width:18px;height:18px;cursor:pointer;color:#B0B0AC;transition:color .2s;-webkit-tap-highlight-color:transparent}
+html.theme-dark .mtheme{color:#5E5E5A}
+.mtheme:hover,html.theme-dark .mtheme:hover{background:none !important;color:inherit}
+.mmeta .mtheme:hover{color:#141414} html.theme-dark .mmeta .mtheme:hover{color:#F2F2F0}
+.mtheme__t{display:none}
+.mtheme svg{width:14px;height:14px}
+/* Info: un poco de currículum en lugar de la lista de proyectos */
+.mcv__h{margin:0 0 10px;font:400 11px/16px 'Space Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em;color:#8C8C88}
+.mcv__h:not(:first-child){margin-top:22px}
+.mcv{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mcv li{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;padding:10px 12px;border-radius:12px;background:#F4F4F2}
+html.theme-dark .mcv li{background:#151515}
+.mcv__y{font:400 11px/16px 'Space Mono',ui-monospace,monospace;color:#8C8C88;text-transform:uppercase}
+.mcv b{display:block;font:500 15px/19px var(--sans);letter-spacing:-.01em}
+.mcv i{display:block;margin-top:2px;font:400 13px/17px var(--sans);font-style:normal;color:#8C8C88}
+html.theme-dark .mcv__h,html.theme-dark .mcv__y,html.theme-dark .mcv i{color:#85857F}
+@media (min-width:601px){
+  .mview[data-view="info"] > .mbox--cv{grid-column:8 / -1;grid-row:1}
+  .mcv b{font-size:16px}
+}
+/* v153: la presentación va arriba, la barra debajo y solo cambia el contenido de abajo */
+.mapp > .mbox--intro{margin-bottom:8px}
+.mview[data-view="work"] .mchips--f,.mview[data-view="work"] .mchips{margin-top:0 !important}
+.mview[data-view="contact"] .mlead{margin-top:0 !important;padding-top:0 !important}
+@media (max-width:600px){ .mapp > .mbox--intro .mname2{margin-top:40px} }
+@media (min-width:601px){
+  .mapp > .mbox--intro{max-width:1280px;margin:0 auto 12px;box-sizing:border-box;display:flex;flex-direction:column;min-height:0 !important}
+  .mapp > .mbox--intro .mname2{padding-top:56px !important}
+  .mview[data-view="info"] > .mbox--cv{grid-column:1 / -1 !important;grid-row:1 !important;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start}
+  .mview[data-view="info"] > .mbox--cv .mcv__h{grid-row:1;margin-top:0 !important}
+  .mview[data-view="info"] > .mbox--cv .mcv{grid-row:2}
+  .mview[data-view="info"] > .mbox--tools{grid-row:2 !important}
+  .mview[data-view="info"] > .mbox--isoc{grid-row:3 !important}
+  .mview[data-view="contact"] > .mbox:first-child{justify-content:flex-start}
+  .mview[data-view="contact"] .mlead{padding-top:0 !important}
+}
+/* Info: dos botones grandes para ir a Work y a Contact (en lugar de herramientas y currículum) */
+.mgo{display:grid !important;grid-template-columns:1fr 1fr;gap:8px}
+.mgo .mtool{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;background:#fff;color:#141414;font:500 17px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+html.theme-dark .mgo .mtool{background:#1C1C1C !important;color:#F2F2F0 !important}
+@media (hover:hover){ .mgo .mtool:hover,html.theme-dark .mgo .mtool:hover{background:#E73B7B !important;color:#fff !important} }
+@media (min-width:601px){
+  .mview[data-view="info"] > .mgo{grid-column:1 / -1 !important;grid-row:1 !important}
+  .mgo .mtool{height:64px;font-size:20px}
+  .mview[data-view="info"] > .mbox--isoc{grid-row:2 !important}
+}
+/* v155: sin barra; debajo de la presentación, dos botones (Work y Contact) que cambian lo de abajo */
+.mnav{position:sticky;top:4px;z-index:5;display:grid !important;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+@media (min-width:601px){ .mnav{top:6px;max-width:1280px;margin:0 auto;gap:12px} }
+.mnav .mp{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#141414;font:500 17px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+html.theme-dark .mnav .mp{background:rgba(28,28,28,.85);color:#F2F2F0}
+.mnav .mp.is-on,html.theme-dark .mnav .mp.is-on{background:#E73B7B;color:#fff}
+@media (hover:hover){ .mnav .mp:hover:not(.is-on){background:#fff} html.theme-dark .mnav .mp:hover:not(.is-on){background:#262626} }
+@media (min-width:601px){ .mnav .mp{height:60px;font-size:19px} }
+#mapp .mnav .mp{background:rgba(255,255,255,.85) !important;color:#141414 !important}
+html.theme-dark #mapp .mnav .mp{background:rgba(28,28,28,.85) !important;color:#F2F2F0 !important}
+#mapp .mnav .mp.is-on,html.theme-dark #mapp .mnav .mp.is-on{background:#E73B7B !important;color:#fff !important}
+@media (hover:hover){ #mapp .mnav .mp:hover:not(.is-on){background:#fff !important} html.theme-dark #mapp .mnav .mp:hover:not(.is-on){background:#262626 !important} }
+/* v156: barra arriba; debajo Info (presentación), Work y Contact en la misma página */
+.mapp > .mbox--intro{margin-top:8px !important;margin-bottom:0 !important}
+@media (min-width:601px){ .mapp > .mbox--intro{margin-top:12px !important} }
+/* ================= v157: proyecto en ordenador, en dos columnas (texto a la izquierda, imágenes a la derecha) ================= */
+@media (min-width:901px){
+  .pv.is-wide{--L:clamp(380px,33vw,560px);display:grid;grid-template-columns:var(--L) 1fr;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px !important;height:100vh;height:100dvh;overflow:hidden;box-sizing:border-box}
+  .pv.is-wide .pv__top{grid-column:1;grid-row:1;max-width:none;margin:0;position:static}
+  .pv.is-wide .pv__in{display:contents}
+  .pvL{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:12px;min-height:0}
+  .pvR{grid-column:2;grid-row:1 / span 2;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:22px;background:#fff;scrollbar-width:thin}
+  html.theme-dark .pvR{background:#1C1C1C}
+  .pvR__i{padding:0 !important;background:none !important;border-radius:16px;overflow:hidden;flex:none}
+  .pvR__i img{display:block;width:100%;height:auto;border-radius:16px;max-height:none !important}
+  .pvR .pvb--cover img{max-height:none}
+  .pvL__card{display:grid !important;grid-template-columns:132px 1fr;gap:14px;padding:10px !important;position:relative;flex:none}
+  .pvL__th{width:132px;height:110px;border-radius:12px;overflow:hidden;background:#DCDCD9}
+  .pvL__th img{width:100%;height:100%;object-fit:cover;display:block}
+  .pvL__ct{display:flex;flex-direction:column;gap:8px;padding-top:4px;min-width:0}
+  .pvL__ct b{font:500 16px/20px var(--sans);letter-spacing:-.01em}
+  .pvL__ct span{font:400 13px/18px var(--sans);color:#8C8C88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .pvL__card .pv__num{position:absolute;right:14px;top:12px;font:400 12px/16px var(--sans)}
+  .pvL__txt{flex:1 1 auto;min-height:0;overflow-y:auto;padding:20px !important;scrollbar-width:thin}
+  .pvL__txt .pv__chips{margin:0 0 28px}
+  .pvL__txt .pv__meta{margin:0 0 28px}
+  .pvL__sec{margin-bottom:32px}
+  .pvL__sec .sec__title{font-size:24px !important;line-height:28px !important}
+  .pv.is-wide .pv__soc{flex:none}
+  .pv.is-wide .pv__fnav{left:calc(12px + var(--L) + 12px + (100vw - var(--L) - 36px) / 2) !important;bottom:28px !important}
+  .pv.is-wide .pv__fnav.is-away{transform:translate(-50%,12px) !important}
+}
+/* proyecto: Anterior / Siguiente al final (en el sitio del email), sin botones flotantes */
+.pv__fnav{display:none !important}
+.pv{padding-bottom:24px !important}
+.pv__steps{display:grid !important;grid-template-columns:1fr 1fr;gap:8px;padding:8px !important;grid-column:1 / -1}
+.pv__steps .pv__fb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border-radius:16px;background:#EFEFED;color:#141414;cursor:pointer;transition:background .2s,color .2s}
+.pv__steps .pv__fb--n{justify-content:flex-end;text-align:right;background:#141414;color:#fff}
+html.theme-dark .pv__steps .pv__fb{background:#262626 !important;color:#F2F2F0 !important}
+html.theme-dark .pv__steps .pv__fb--n{background:#F2F2F0 !important;color:#0E0E0E !important}
+@media (hover:hover){ .pv__steps .pv__fb:hover,html.theme-dark .pv__steps .pv__fb:hover{background:#E73B7B !important;color:#fff !important} }
+.pv__steps span{display:flex;flex-direction:column;gap:2px;font:500 14px/18px var(--sans);letter-spacing:-.01em;min-width:0}
+.pv__steps small{font:400 11px/14px 'Space Mono',ui-monospace,monospace;text-transform:uppercase;opacity:.6}
+.pv__steps i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.2px solid currentColor}
+.pv__steps i svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Anterior / Siguiente: una barra igual que la de navegación, con dos botones redondos grises (rosa al pulsar) */
+.pv__steps{display:grid !important;grid-template-columns:1fr 1fr;gap:4px !important;align-items:center;height:48px;padding:0 6px !important;border-radius:16px !important;box-sizing:border-box;
+  background:rgba(255,255,255,.6) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 8px 30px rgba(0,0,0,.06) !important}
+html.theme-dark .pv__steps{background:rgba(28,28,28,.6) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 8px 30px rgba(0,0,0,.3) !important}
+@media (min-width:601px){ .pv__steps{height:56px;padding:0 8px !important;border-radius:18px !important;gap:6px !important} }
+.pv__steps .pvs-b{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:32px;border-radius:999px;background:rgba(0,0,0,.05);color:#141414;font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+@media (min-width:601px){ .pv__steps .pvs-b{height:36px;font-size:15px} }
+html.theme-dark .pv__steps .pvs-b{background:rgba(255,255,255,.06);color:#F2F2F0}
+.pv__steps .pvs-b:active,html.theme-dark .pv__steps .pvs-b:active{background:#E73B7B;color:#fff}
+@media (hover:hover){ .pv__steps .pvs-b:hover,html.theme-dark .pv__steps .pvs-b:hover{background:#E73B7B;color:#fff} }
+/* texto de los proyectos: solo las etiquetas (01 · El problema…) destacan; el resto, texto normal */
+.pvs__txt .sec__title,.pvL__sec .sec__title{font:400 15px/22px var(--sans) !important;letter-spacing:0 !important;margin:0 0 12px !important}
+.pvs__txt .question{font-weight:400 !important;background:none !important;color:inherit !important;padding:0 !important;border-radius:0 !important}
+#pv .pv__steps .pvs-b{background:rgba(0,0,0,.05) !important;color:#141414 !important}
+html.theme-dark #pv .pv__steps .pvs-b{background:rgba(255,255,255,.06) !important;color:#F2F2F0 !important}
+#pv .pv__steps .pvs-b:active,html.theme-dark #pv .pv__steps .pvs-b:active{background:#E73B7B !important;color:#fff !important}
+@media (hover:hover){ #pv .pv__steps .pvs-b:hover,html.theme-dark #pv .pv__steps .pvs-b:hover{background:#E73B7B !important;color:#fff !important} }

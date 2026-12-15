@@ -607,12 +607,30 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
 (() => {
   const app = document.getElementById('mapp'); if (!app) return;
   const tabs = [...app.querySelectorAll('.mp')], views = [...app.querySelectorAll('.mview')];
-  const show = t => {
-    tabs.forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
-    views.forEach(v => { const on = v.dataset.view === t; v.hidden = !on; v.classList.toggle('is-on', on); });
-    app.scrollTop = 0;
+  // una sola página: Info (presentación), Work y Contact una debajo de otra; la barra lleva a cada una
+  const secs = ['info', 'work', 'contact'].map(id => app.querySelector(`[data-sec="${id}"]`));
+  const bar = app.querySelector('.mtop');
+  const mark = t => tabs.forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+  let lock = 0;
+  const show = (t, how = 'smooth') => {
+    const el = app.querySelector(`[data-sec="${t}"]`); if (!el) return;
+    mark(t); lock = performance.now() + 900;
+    const gap = innerWidth > 600 ? 12 : 8;
+    const y = t === 'info' ? 0 : el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - bar.offsetHeight - gap * 2 + 4;
+    app.scrollTo({ top: Math.max(0, y), behavior: how });
   };
   app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); show(b.dataset.tab); }));
+  window.__goSec = t => show(t);
+  // al hacer scroll, se marca en la barra la sección que tienes delante
+  const spy = () => {
+    if (performance.now() < lock) return;
+    const line = bar.getBoundingClientRect().bottom + 40;
+    let cur = 'info';
+    secs.forEach(sec => { if (sec && sec.getBoundingClientRect().top <= line) cur = sec.dataset.sec; });
+    if (app.scrollTop + app.clientHeight >= app.scrollHeight - 4) cur = 'contact';
+    if (!tabs.find(b => b.dataset.tab === cur)?.classList.contains('is-on')) mark(cur);
+  };
+  app.addEventListener('scroll', spy, { passive: true });
   // datos de cada proyecto: categorías para el filtro y textos en inglés
   const META = {
     'cuidarse-jugando': { f: 'uxr ui proto', en: 'App that helps children aged 6 to 12 with type 1 diabetes manage their treatment without feeling singled out. Master’s thesis, UX Master at UOC.' },
@@ -746,15 +764,36 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     });
     const nb = (j, lab) => j < 0 || j >= N2 ? `<button type="button" class="pv__nb" hidden></button>` :
       `<button type="button" class="pv__nb" data-go-p="${j}"><img src="${projs[j].querySelector('img')?.getAttribute('src') || ''}" alt=""><span>${lab}</span><b>${esc(projs[j].dataset.name)}</b></button>`;
-    // al final: email, LinkedIn y CV (como en Work y Contact)
-    const soc = app.querySelector('.mbox--social');
-    if (soc) { const c = soc.cloneNode(true); c.className = 'mbox mbox--social pv__soc'; h += c.outerHTML; }
+    // al final: email y LinkedIn (los mismos de Contact)
+    const arL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8h-9M7 4.5 3.5 8 7 11.5"/></svg>', arR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5 12.5 8 9 11.5"/></svg>';
+    const socHTML = `<div class="mbox pv__steps">` +
+      (i > 0 ? `<button type="button" class="mp pvs-b" data-step="-1" title="${esc(projs[i - 1].dataset.name)}">Anterior</button>` : '<span></span>') +
+      (i < N2 - 1 ? `<button type="button" class="mp pvs-b" data-step="1" title="${esc(projs[i + 1].dataset.name)}">Siguiente</button>` : '<span></span>') + `</div>`;
+    h += socHTML;
+    if (wide()) {
+      // ordenador: columna izquierda con la ficha y el texto; a la derecha, todas las imágenes
+      const thumb = el.querySelector('img')?.getAttribute('src') || cover;
+      const meta2 = meta.length ? `<dl class="pv__meta">${meta.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : '';
+      const txt = secs.map(sh => `<div class="pvL__sec">${sh}</div>`).join('');
+      const imgs = (cover ? `<div class="pvb--cover pvR__i"><img src="${cover}" alt=""></div>` : '') +
+        secs.map((sh, k) => ((vis.sections && vis.sections[k]) || []).map(x => x.img ? `<div class="pvs__m pvR__i"><img src="${x.img}" alt="" loading="lazy"></div>` : `<div class="pvs__m pvR__i">${x.html || ''}</div>`).join('')).join('');
+      h = `<div class="pvL">
+          <div class="pvb pvL__card"><span class="pvL__th"><img src="${thumb}" alt=""></span><span class="pvL__ct"><b>${esc(el.dataset.name)}</b><span>${esc(el.dataset.desc)}</span></span><span class="pv__num">${String(i + 1).padStart(2, '0')} / ${String(N2).padStart(2, '0')}</span></div>
+          <div class="pvb pvL__txt pvs__txt"><div class="pv__chips">${tags}</div>${meta2}${txt}</div>
+          ${socHTML}
+        </div>
+        <div class="pvR">${imgs}</div>`;
+    }
     inn.innerHTML = h;
+    pv.classList.toggle('is-wide', wide());
   }
+  const wide = () => innerWidth > 900;
+  let wasWide = wide();
+  addEventListener('resize', () => { if (wide() !== wasWide) { wasWide = wide(); if (cur >= 0) build(cur); } });
   function open(i, push = true) {
     if (i < 0 || i >= N2) return;
     build(i); cur = i; syncF?.();
-    if (push) { history.pushState({ pv: i }, '', '#' + slug(projs[i])); pushed = true; }
+    if (push) { try { history.pushState({ pv: i }, '', '#' + slug(projs[i])); pushed = true; } catch (err) {} }
     pv.hidden = false; pv.scrollTop = 0; pv.classList.remove('is-in'); pv.offsetWidth; pv.classList.add('is-in');
     document.documentElement.classList.add('is-pv');
     setTimeout(() => pv.querySelector('.pv__back')?.focus({ preventScroll: true }), 100);
@@ -768,14 +807,16 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     fade.style.pointerEvents = 'auto'; fade.style.opacity = '1';
     setTimeout(() => {
       pv.hidden = true; cur = -1; document.documentElement.classList.remove('is-pv');
-      if (tab) app.querySelector(`.mtop .mp[data-tab="${tab}"]`)?.click();
+      if (tab) setTimeout(() => window.__goSec ? window.__goSec(tab) : app.querySelector(`.mtop .mp[data-tab="${tab}"]`)?.click(), 30);
       fade.style.transitionDuration = '.32s'; fade.style.opacity = '0'; fade.style.pointerEvents = 'none';
       setTimeout(() => { fade.style.transitionDuration = '.22s'; }, 340);
     }, 230);
   }
   function close(tab) {
-    if (pushed) { pushed = false; history.replaceState(null, '', location.pathname + location.search); }
-    else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    try {
+      if (pushed) { pushed = false; history.replaceState(null, '', location.pathname + location.search); }
+      else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    } catch (err) {}
     hide(tab);
   }
   window.__openProject = p => open(projs.findIndex(el => +el.dataset.p === p));
@@ -784,13 +825,14 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   const fbIO = new IntersectionObserver(es => es.forEach(en => { fBack.hidden = en.isIntersecting; }), { root: pv });
   const watchBack = () => { fbIO.disconnect(); fBack.hidden = true; const hb = inn.querySelector('.pvb--hero .pv__back'); if (hb) fbIO.observe(hb); };
   const syncF = () => { watchBack(); fPrev.hidden = cur <= 0; fNext.hidden = cur >= N2 - 1; if (cur > 0) fPrev.title = projs[cur - 1].dataset.name; if (cur < N2 - 1) fNext.title = projs[cur + 1].dataset.name; };
-  const goStep = j => { if (j < 0 || j >= N2) return; build(j); cur = j; syncF(); history.replaceState({ pv: j }, '', '#' + slug(projs[j])); pv.scrollTo({ top: 0 }); pv.classList.remove('is-in'); pv.offsetWidth; pv.classList.add('is-in'); };
+  const goStep = j => { if (j < 0 || j >= N2) return; build(j); cur = j; syncF(); try { history.replaceState({ pv: j }, '', '#' + slug(projs[j])); } catch (err) {} pv.scrollTo({ top: 0 }); pv.classList.remove('is-in'); pv.offsetWidth; pv.classList.add('is-in'); };
   fnav.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(cur + +b.dataset.step); });
   let fT = 0;
-  pv.addEventListener('scroll', () => { fnav.classList.add('is-away'); clearTimeout(fT); fT = setTimeout(() => fnav.classList.remove('is-away'), 450); }, { passive: true });
+  pv.addEventListener('scroll', () => { fnav.classList.add('is-away'); clearTimeout(fT); fT = setTimeout(() => fnav.classList.remove('is-away'), 450); }, { passive: true, capture: true });   // también al bajar dentro de las columnas
   pv.addEventListener('click', e => {
     const t = e.target;
     if (t.closest('[data-close]')) { e.preventDefault(); close(); return; }
+    const stp = t.closest('.pv__steps [data-step]'); if (stp) { goStep(cur + +stp.dataset.step); return; }
     const cp = t.closest('.mcopy'); if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).catch(() => {}); cp.classList.add('is-ok'); setTimeout(() => cp.classList.remove('is-ok'), 1200); return; }
     const go = t.closest('[data-go]'); if (go) { e.preventDefault(); close(go.dataset.go); return; }
     const gp = t.closest('[data-go-p]'); if (gp) { goStep(+gp.dataset.goP); return; }
