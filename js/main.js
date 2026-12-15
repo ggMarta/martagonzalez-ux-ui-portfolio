@@ -609,28 +609,33 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   const tabs = [...app.querySelectorAll('.mp')], views = [...app.querySelectorAll('.mview')];
   // una sola página: Info (presentación), Work y Contact una debajo de otra; la barra lleva a cada una
   const secs = ['info', 'work', 'contact'].map(id => app.querySelector(`[data-sec="${id}"]`));
-  const bar = app.querySelector('.mtop');
+  const bar = app.querySelector('.mtop'), right = app.querySelector('.mright');
+  const desk = () => innerWidth > 900;
+  const sc = () => desk() ? right : app;
   const mark = t => tabs.forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
   let lock = 0;
   const show = (t, how = 'smooth') => {
     const el = app.querySelector(`[data-sec="${t}"]`); if (!el) return;
     mark(t); lock = performance.now() + 900;
-    const gap = innerWidth > 600 ? 12 : 8;
-    const y = t === 'info' ? 0 : el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - bar.offsetHeight - gap * 2 + 4;
-    app.scrollTo({ top: Math.max(0, y), behavior: how });
+    const gap = innerWidth > 600 ? 12 : 8, S = sc();
+    const y = desk() ? (t === 'info' ? 0 : el.getBoundingClientRect().top - S.getBoundingClientRect().top + S.scrollTop - gap)
+                     : (t === 'info' ? 0 : el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - bar.offsetHeight - gap * 2 + 4);
+    S.scrollTo({ top: Math.max(0, y), behavior: how });
   };
   app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); show(b.dataset.tab); }));
   window.__goSec = t => show(t);
   // al hacer scroll, se marca en la barra la sección que tienes delante
   const spy = () => {
     if (performance.now() < lock) return;
-    const line = bar.getBoundingClientRect().bottom + 40;
-    let cur = 'info';
-    secs.forEach(sec => { if (sec && sec.getBoundingClientRect().top <= line) cur = sec.dataset.sec; });
-    if (app.scrollTop + app.clientHeight >= app.scrollHeight - 4) cur = 'contact';
+    const S = sc(), line = desk() ? S.getBoundingClientRect().top + 60 : bar.getBoundingClientRect().bottom + 40;
+    let cur = desk() ? 'work' : 'info';
+    secs.forEach(sec => { if (sec && (!desk() || sec.dataset.sec !== 'info') && sec.getBoundingClientRect().top <= line) cur = sec.dataset.sec; });
+    if (S.scrollTop > 10 && S.scrollTop + S.clientHeight >= S.scrollHeight - 4) cur = 'contact';
     if (!tabs.find(b => b.dataset.tab === cur)?.classList.contains('is-on')) mark(cur);
   };
-  app.addEventListener('scroll', spy, { passive: true });
+  app.addEventListener('scroll', spy, { passive: true }); right.addEventListener('scroll', spy, { passive: true });
+  setTimeout(spy, 0); addEventListener('load', () => spy());   // cuando ya están pintados los proyectos
+  addEventListener('resize', () => spy());
   // datos de cada proyecto: categorías para el filtro y textos en inglés
   const META = {
     'cuidarse-jugando': { f: 'uxr ui proto', en: 'App that helps children aged 6 to 12 with type 1 diabetes manage their treatment without feeling singled out. Master’s thesis, UX Master at UOC.' },
@@ -864,7 +869,7 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
       ctx.clearRect(0, 0, W, H); ctx.lineCap = ctx.lineJoin = 'round';
       for (const pass of [0, 1]) {
         if (pass === 0) { ctx.shadowColor = COLOR; ctx.shadowBlur = 14; ctx.strokeStyle = COLOR; ctx.lineWidth = 4; }
-        else { ctx.shadowBlur = 0; ctx.strokeStyle = '#FFD3E3'; ctx.lineWidth = 1.6; }
+        else { ctx.shadowBlur = 0; ctx.strokeStyle = box.classList.contains('mboard--w') ? '#E73B7B' : '#FFD3E3'; ctx.lineWidth = box.classList.contains('mboard--w') ? 2.4 : 1.6; }
         for (const st of strokes) for (let i = 1; i < st.length; i++) {
           const a = st[i - 2] || st[i - 1], p = st[i - 1], c = st[i];
           const al = Math.max(0, Math.min(1, 1 - (now - p.t - HOLD) / FADE)); if (al <= 0) continue;
@@ -884,8 +889,9 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
       else { const p = cur[cur.length - 1]; if (Math.hypot(x - p.x, y - p.y) < 2) return; cur.push({ x, y, t }); }
       lastT = t; box.classList.add('is-used'); if (!raf) raf = requestAnimationFrame(tick);
     };
-    box.addEventListener('pointerdown', e => { down = true; cur = null; try { box.setPointerCapture(e.pointerId); } catch (er) {} add(e); });
-    box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || down) add(e); });   // con ratón basta moverlo; con el dedo, arrastrar
+    const onUI = e => e.target.closest && e.target.closest('a, button, .mcopy');
+    box.addEventListener('pointerdown', e => { if (onUI(e)) return; down = true; cur = null; try { box.setPointerCapture(e.pointerId); } catch (er) {} add(e); });
+    box.addEventListener('pointermove', e => { if ((e.pointerType === 'mouse' && !onUI(e)) || down) add(e); });   // con ratón basta moverlo; con el dedo, arrastrar
     const up = () => { down = false; cur = null; };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     box.addEventListener('pointerleave', () => { if (!down) cur = null; });

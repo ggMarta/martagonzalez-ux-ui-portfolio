@@ -1199,3 +1199,49 @@ html.theme-dark .pv__steps .pvs-b{background:rgba(255,255,255,.06);color:#F2F2F0
 html.theme-dark #pv .pv__steps .pvs-b{background:rgba(255,255,255,.06) !important;color:#F2F2F0 !important}
 #pv .pv__steps .pvs-b:active,html.theme-dark #pv .pv__steps .pvs-b:active{background:#E73B7B !important;color:#fff !important}
 @media (hover:hover){ #pv .pv__steps .pvs-b:hover,html.theme-dark #pv .pv__steps .pvs-b:hover{background:#E73B7B !important;color:#fff !important} }
+/* v161: Contact es una sola tarjeta blanca que también es pizarra, con una florecita ya dibujada */
+.mboard.mboard--w{position:relative;overflow:hidden;background:#fff !important;padding:16px !important;min-height:380px;cursor:crosshair;touch-action:pan-y;box-shadow:none}
+html.theme-dark .mboard.mboard--w{background:#1C1C1C !important;box-shadow:none}
+.mboard--w canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.mboard--w > :not(canvas){position:relative;z-index:1}
+.mboard--w .mlead{margin:8px 0 0 !important;padding:0 !important;pointer-events:none}
+.mboard--w .mcsoc{flex-direction:row !important;margin-top:20px}
+.mboard--w .mcsoc .mcopy{flex:1 1 0 !important;height:40px !important}
+.mboard--w .mcsoc .mcopy:not(.mlink){flex:1.6 1 0 !important}
+.mflower{position:absolute !important;z-index:1;left:6px;bottom:-26px;width:130px;height:130px;fill:none;stroke:#141414;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transform:rotate(-8deg)}
+html.theme-dark .mflower{stroke:#F2F2F0}
+.mboard--w .mboard__hint{position:absolute;left:auto;right:16px;bottom:14px;color:#8C8C88;font:400 11px/16px 'Space Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em;pointer-events:none}
+.mboard--w.is-used .mboard__hint{opacity:1}
+@media (min-width:601px){
+  .mview[data-view="contact"] > .mboard--w{grid-column:1 / -1 !important;grid-row:auto !important;min-height:460px;padding:24px !important}
+  .mboard--w .mlead{font-size:clamp(24px,2.3vw,34px) !important;max-width:18em}
+  .mboard--w .mcsoc{max-width:640px}
+  .mflower{width:180px;height:180px;bottom:-36px;left:12px}
+}
+@media (min-width:601px){ #mapp .mview[data-view="contact"] > .mbox.mboard--w{grid-column:1 / -1 !important} }
+@media (max-width:600px){ .mboard--w .mcsoc .mcopy{font-size:12px !important;padding:0 10px !important;gap:6px} .mboard--w .mcsoc .mcopy:not(.mlink){flex:2 1 0 !important} }
+/* ================= v162: ordenador en dos columnas (izquierda fija, derecha con scroll) ================= */
+.mlsoc{display:none}
+.mright{display:contents}
+@media (min-width:901px){
+  #mapp{--L:clamp(380px,33vw,560px);display:grid !important;grid-template-columns:var(--L) 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:12px !important;height:100vh;height:100dvh;overflow:hidden;box-sizing:border-box}
+  #mapp > .mtop{grid-column:1;grid-row:1;max-width:none;margin:0;position:static}
+  #mapp > .mbox--intro{grid-column:1;grid-row:2;max-width:none !important;margin:0 !important;display:flex;flex-direction:column;min-height:0;overflow:auto}
+  #mapp > .mbox--intro .mname2{margin-top:auto !important;padding-top:24px !important}
+  #mapp > .mbox--intro .mintro{font-size:clamp(26px,2.3vw,36px) !important;line-height:1.15 !important;max-width:none}
+  #mapp > .mlsoc{grid-column:1;grid-row:3;display:flex;gap:8px;padding:10px !important}
+  #mapp > .mlsoc .mcopy{flex:1 1 0;min-width:0;max-width:none !important;justify-content:space-between;height:40px;font-size:14px;box-sizing:border-box;overflow:hidden}
+  #mapp > .mlsoc .mcopy:not(.mlink){flex:1.6 1 0}
+  #mapp > .mright{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:0;border-radius:22px;scrollbar-width:thin}
+  #mapp .mright > .mview{margin:0 !important;max-width:none;flex:none}
+  #mapp .mright .mview[data-view="work"] > .mbox--list{border-radius:22px}
+  #mapp .mright .mview[data-view="contact"] > .mboard--w{min-height:min(520px,70vh)}
+}
+/* destellos de puntos rosas en lugar de la flor */
+.mflower{display:none}
+.mspark{position:absolute !important;z-index:1;left:8px;bottom:-22px;width:128px;height:auto;pointer-events:none}
+@media (min-width:601px){ .mspark{width:200px;bottom:-20px;left:16px} }
+@media (max-width:600px){
+  .mboard.mboard--w{min-height:260px !important}
+  .mspark{width:72px !important;left:12px !important;bottom:-8px !important}
+}
