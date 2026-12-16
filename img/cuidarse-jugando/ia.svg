@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="504" viewBox="0 0 846 504">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB6EC"/><stop offset="1" stop-color="#CDEAF8"/></linearGradient><linearGradient id="pk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E35FC4"/><stop offset=".55" stop-color="#F59AB0"/><stop offset="1" stop-color="#F3DF62"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4FD1C5"/><stop offset="1" stop-color="#62CF78"/></linearGradient><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#33407A" flood-opacity="0.12"/></filter></defs>
+<rect width="846" height="504" fill="url(#bg)"/>
+<text x="36.0" y="44.0" font-family="Outfit, Avenir Next, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start" letter-spacing="1.6">¿PUEDE LA IA SUSTITUIR A LOS USUARIOS?</text>
+<rect x="36.0" y="64.0" width="379.0" height="150.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="58.0" y="102.0" font-family="Outfit, Avenir Next, sans-serif" font-size="20" font-weight="600" fill="#1F2340" text-anchor="start" letter-spacing="0">Proto-personas</text>
+<rect x="58.0" y="118.0" width="146.5" height="28.0" rx="10" fill="url(#gr)"/>
+<text x="72.0" y="137.0" font-family="Outfit, Avenir Next, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="start" letter-spacing="0.5">FUNCIONA MUY BIEN</text>
+<text x="58.0" y="176.0" font-family="Outfit, Avenir Next, sans-serif" font-size="14" font-weight="400" fill="#5A6180" text-anchor="start" letter-spacing="0">Ordena los hallazgos y genera perfiles</text>
+<text x="58.0" y="195.6" font-family="Outfit, Avenir Next, sans-serif" font-size="14" font-weight="400" fill="#5A6180" text-anchor="start" letter-spacing="0">coherentes en poco tiempo.</text>
+<rect x="431.0" y="64.0" width="379.0" height="150.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="453.0" y="102.0" font-family="Outfit, Avenir Next, sans-serif" font-size="20" font-weight="600" fill="#1F2340" text-anchor="start" letter-spacing="0">Entrevistas</text>
+<rect x="453.0" y="118.0" width="126.3" height="28.0" rx="10" fill="url(#pk)"/>
+<text x="467.0" y="137.0" font-family="Outfit, Avenir Next, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="start" letter-spacing="0.5">SE QUEDA CORTA</text>
+<text x="453.0" y="176.0" font-family="Outfit, Avenir Next, sans-serif" font-size="14" font-weight="400" fill="#5A6180" text-anchor="start" letter-spacing="0">Repite lo que le das y responde lo que esperas</text>
+<text x="453.0" y="195.6" font-family="Outfit, Avenir Next, sans-serif" font-size="14" font-weight="400" fill="#5A6180" text-anchor="start" letter-spacing="0">oír. No aparece nada inesperado.</text>
+<rect x="36.0" y="230.0" width="379.0" height="150.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="58.0" y="268.0" font-family="Outfit, Avenir Next, sans-serif" font-size="20" font-weight="600" fill="#1F2340" text-anchor="start" letter-spacing="0">Card sorting</text>
+<rect x="58.0" y="284.0" width="121.7" height="28.0" rx="10" fill="#F3B33D"/>
+<text x="72.0" y="303.0" font-family="Outfit, Avenir Next, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="start" letter-spacing="0.5">FALTA REALISMO</text>
+<text x="58.0" y="342.0" font-family="Outfit, Avenir Next, sans-serif" font-size="14" font-weight="400" fill="#5A6180" text-anchor="start" letter-spacing="0">Al principio, los "usuarios" coincidían al 100 %,</text>
+<text x="58.0" y="361.6" font-family="Outfit, Avenir Next, sans-serif" font-size="14" font-weight="400" fill="#5A6180" text-anchor="start" letter-spacing="0">algo que no pasa con personas.</text>
+<rect x="431.0" y="230.0" width="379.0" height="150.0" rx="14" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="453.0" y="268.0" font-family="Outfit, Avenir Next, sans-serif" font-size="20" font-weight="600" fill="#1F2340" text-anchor="start" letter-spacing="0">Tests de usabilidad</text>
+<rect x="453.0" y="284.0" width="92.6" height="28.0" rx="10" fill="#5B6FD8"/>
+<text x="467.0" y="303.0" font-family="Outfit, Avenir Next, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="start" letter-spacing="0.5">ACEPTABLE</text>
+<text x="453.0" y="342.0" font-family="Outfit, Avenir Next, sans-serif" font-size="14" font-weight="400" fill="#5A6180" text-anchor="start" letter-spacing="0">Sirve para revisar la consistencia de los flujos.</text>
+<rect x="36.0" y="400.0" width="774.0" height="64.0" rx="14" fill="url(#pk)" filter="url(#sh)"/>
+<text x="423.0" y="439.0" font-family="Outfit, Avenir Next, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">Una buena ayudante, pero no sustituye a hablar con personas.</text>
+</svg>
