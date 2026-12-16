@@ -763,11 +763,13 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     const vis = JSON.parse(document.getElementById('vis-' + sl)?.textContent || '{"sections":[]}');
     const body = document.getElementById('body-' + sl)?.innerHTML || '';
     const { meta, secs } = sectionsOf(body);
+    const kw = (el.dataset.tags || '').split('#').map(t => t.trim()).filter(Boolean);
+    if (kw.length) meta.push([document.documentElement.lang === 'en' ? 'Keywords' : 'Palabras clave', kw.join(', ')]);   // las etiquetas van en una tarjeta, como Mi papel
     const cover = vis.cover || el.querySelector('img')?.getAttribute('src');
     const tags = (el.dataset.tags || '').split('#').map(t => t.trim()).filter(Boolean).map(t => '<span>' + esc(t) + '</span>').join('');
     const badge = el.dataset.badge ? '<span class="pv__badge">' + esc(el.dataset.badge) + '</span>' : '';
     let h = `<div class="pvb pvb--hero"><div class="pv__row"><span></span><span class="pv__num">${String(i + 1).padStart(2, '0')} / ${String(N2).padStart(2, '0')}</span></div>
-      <h1 class="pv__t">${esc(el.dataset.name)}</h1><p class="pv__d">${esc(el.dataset.intro || el.dataset.desc)}</p><div class="pv__chips">${tags}${badge}</div></div>`;
+      <h1 class="pv__t">${esc(el.dataset.name)}</h1><p class="pv__d">${esc(el.dataset.intro || el.dataset.desc)}</p>${badge ? `<div class="pv__chips">${badge}</div>` : ''}</div>`;
     if (meta.length) h += `<div class="pvb pv__metabox"><dl class="pv__meta">${meta.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`;
     else h += `<div class="pvb pv__metabox"><dl class="pv__meta"><div><dt>Proyecto</dt><dd>${esc(el.dataset.name)}</dd></div></dl></div>`;
     if (cover) h += `<div class="pvb pvb--cover"><img src="${cover}" alt=""></div>`;

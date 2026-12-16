@@ -1360,3 +1360,33 @@ html.theme-dark .mrow__cat{border-color:#3A3A37;color:#CFCFCB}
 @media (min-width:901px){
   #mapp[data-screen="all"] .mview[data-view="work"] > .mbox--list{flex:1 1 0 !important;min-height:0;justify-content:flex-start;overflow-y:auto}
 }
+/* v179 (prueba): jerarquía de texto en móvil, 4 niveles */
+@media (max-width:900px){
+  /* 1 · protagonista */
+  #mapp .mbox--intro .mintro{font-size:clamp(22px,6.5vw,28px) !important;line-height:1.08 !important;letter-spacing:-.03em !important;font-weight:400}
+  #mapp .mbox--intro .mname2{font-size:12px !important;color:#8C8C88 !important;font-weight:400 !important;margin-bottom:6px}
+  #pv .pv__t{font-size:38px !important;letter-spacing:-.045em !important}
+  /* 2 · títulos */
+  #mapp .mrow__t{font-size:17px !important;line-height:21px !important;letter-spacing:-.02em !important}
+  #mapp .mcontact .mlead{font-size:22px !important;line-height:1.15 !important;letter-spacing:-.025em !important}
+  #pv .pvs__txt h2,#pv .sec__title{font-size:20px !important;line-height:1.2 !important;font-weight:500 !important;letter-spacing:-.02em !important;margin:6px 0 10px !important}
+  /* 3 · texto */
+  #pv .pv__d{font-size:16px !important;line-height:1.35 !important;color:#55554F !important;letter-spacing:-.01em !important}
+  html.theme-dark #pv .pv__d{color:#B5B5AF !important}
+  #pv .pvs__txt p:not(.sec__label){font-size:15px;line-height:1.5}
+  /* 4 · detalles, sin competir */
+  #mapp .mrow__d{font-size:12px !important;line-height:16px !important}
+  #pv .sec__label{color:#E73B7B !important}
+  #pv .pv__chips{gap:0 !important;row-gap:2px !important}
+  #pv .pv__chips span{border:0 !important;padding:0 !important;background:none !important;color:#8C8C88 !important}
+  #pv .pv__chips span:not(:last-child)::after{content:"·";margin:0 7px;color:#C7C7C3}
+  #pv .pv__in{gap:32px !important}
+  #pv .pv__in .pvs{gap:16px !important}
+}
+/* v179b: en las tarjetas de proyectos, título y descripción juntos arriba */
+#mapp .mview[data-view="work"] .mrow{align-items:stretch !important}
+#mapp .mview[data-view="work"] .mrow > span:last-child{justify-content:flex-start !important;align-self:stretch;padding-top:2px}
+#mapp .mview[data-view="work"] .mrow__t{margin:0 !important}
+/* v180: ubicación al lado del nombre */
+.mname2 .mloc{font-weight:400;color:#8C8C88}
+html.theme-dark .mname2 .mloc{color:#85857F}
