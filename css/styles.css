@@ -1509,3 +1509,13 @@ html.theme-dark #mapp .mbox--intro .mintro2{color:#B5B5AF}
   .minfo-side.is-phys .mside__chips li{pointer-events:auto}
   .minfo-side .mside__k{display:none !important}
 }
+/* v204: iPad — al tocar un proyecto, gris en lugar del contorno rosa; dentro del proyecto «01 / 04» a la derecha y las fichas debajo de la introducción */
+#mapp .mrow:hover,#mapp .mrow:focus-visible{box-shadow:none !important}
+#mapp .mrow:hover{background:#EDEDEA !important}
+html.theme-dark #mapp .mrow:hover{background:#2B2B2B !important}
+@media (min-width:601px) and (max-width:900px){
+  #pv .pv__row{display:flex !important;justify-content:flex-end !important}
+  #pv .pvb--hero{grid-column:1 / -1 !important;min-height:0 !important}
+  #pv .pv__metabox{grid-column:1 / -1 !important;display:block !important}
+  #pv .pv__meta{grid-template-columns:repeat(3,1fr) !important;gap:8px !important}
+}
