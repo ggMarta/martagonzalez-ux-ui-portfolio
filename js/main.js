@@ -772,7 +772,8 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
       <h1 class="pv__t">${esc(el.dataset.name)}</h1><p class="pv__d">${esc(el.dataset.intro || el.dataset.desc)}</p>${badge ? `<div class="pv__chips">${badge}</div>` : ''}</div>`;
     if (meta.length) h += `<div class="pvb pv__metabox"><dl class="pv__meta">${meta.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`;
     else h += `<div class="pvb pv__metabox"><dl class="pv__meta"><div><dt>Proyecto</dt><dd>${esc(el.dataset.name)}</dd></div></dl></div>`;
-    if (cover) h += `<div class="pvb pvb--cover"><img src="${cover}" alt=""></div>`;
+    if (vis.coverHtml) h += `<div class="pvb pvb--cover pvb--covervid">${vis.coverHtml}</div>`;   // p. ej. Grassroots: el vídeo hace de portada
+    else if (cover) h += `<div class="pvb pvb--cover"><img src="${cover}" alt=""></div>`;
     secs.forEach((sh, k) => {
       const media = (vis.sections && vis.sections[k]) || [];
       const m = media.map(x => x.img ? `<div class="pvs__m"><img src="${x.img}" alt="" loading="lazy"></div>` : `<div class="pvs__m">${x.html || ''}</div>`).join('');

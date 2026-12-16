@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="626" viewBox="0 0 846 626">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#D3D4D6"/></pattern><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E1B2E" flood-opacity="0.14"/></filter></defs>
+<rect width="846" height="626" fill="#E8E9E9"/>
+<rect width="846" height="626" fill="url(#dots)"/>
+<g transform="rotate(-1.5 36 40)"><rect x="36" y="40" width="94" height="30" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="50.0" y="60.0" font-family="Avenir Next, Avenir, sans-serif" font-size="11" font-weight="600" fill="#5651E3" letter-spacing="1.4" text-anchor="start">AGENCIAS</text>
+</g>
+<text x="143.6" y="60.0" font-family="Avenir Next, Avenir, sans-serif" font-size="12" font-weight="400" fill="#6F6C7D" letter-spacing="0" text-anchor="start">card sorting y sesión con el cliente</text>
+<g transform="rotate(-2 124.0 190.0)">
+<rect x="36.0" y="102" width="176" height="176" rx="3" fill="#ECEBFF" filter="url(#sh)"/>
+<text x="54.0" y="150.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">Quieren ver de un</text>
+<text x="54.0" y="171.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">vistazo todo el</text>
+<text x="54.0" y="192.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">trabajo pendiente</text>
+<text x="54.0" y="213.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">al entrar.</text>
+</g>
+<circle cx="124.0" cy="119" r="8" fill="#1E1B2E" opacity="0.15"/><circle cx="124.0" cy="116" r="8" fill="#5651E3"/><circle cx="121.5" cy="113.5" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+<g transform="rotate(1.8 323.33333333333337 198.0)">
+<rect x="235.33333333333334" y="110" width="176" height="176" rx="3" fill="#807AFE" filter="url(#sh)"/>
+<text x="253.3" y="158.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">Las plantillas</text>
+<text x="253.3" y="179.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">sirven para enviar</text>
+<text x="253.3" y="200.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">la misma tarea a</text>
+<text x="253.3" y="221.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">varios creadores</text>
+<text x="253.3" y="242.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">a la vez.</text>
+</g>
+<circle cx="323.33333333333337" cy="127" r="8" fill="#1E1B2E" opacity="0.15"/><circle cx="323.33333333333337" cy="124" r="8" fill="#FFFFFF"/><circle cx="320.83333333333337" cy="121.5" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+<g transform="rotate(-1 522.6666666666667 190.0)">
+<rect x="434.6666666666667" y="102" width="176" height="176" rx="3" fill="#ECEBFF" filter="url(#sh)"/>
+<text x="452.7" y="150.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">Título y</text>
+<text x="452.7" y="171.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">descripción se</text>
+<text x="452.7" y="192.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">rellenaban tres</text>
+<text x="452.7" y="213.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">veces. Mejor una</text>
+<text x="452.7" y="234.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">sola, en la tarea.</text>
+</g>
+<circle cx="522.6666666666667" cy="119" r="8" fill="#1E1B2E" opacity="0.15"/><circle cx="522.6666666666667" cy="116" r="8" fill="#5651E3"/><circle cx="520.1666666666667" cy="113.5" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+<g transform="rotate(2.4 722.0 198.0)">
+<rect x="634.0" y="110" width="176" height="176" rx="3" fill="#807AFE" filter="url(#sh)"/>
+<text x="652.0" y="158.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">Al subir archivos</text>
+<text x="652.0" y="179.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">tienen que poder</text>
+<text x="652.0" y="200.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">elegir en qué</text>
+<text x="652.0" y="221.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" letter-spacing="0" text-anchor="start">carpeta van.</text>
+</g>
+<circle cx="722.0" cy="127" r="8" fill="#1E1B2E" opacity="0.15"/><circle cx="722.0" cy="124" r="8" fill="#FFFFFF"/><circle cx="719.5" cy="121.5" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+<g transform="rotate(-1.5 36 338)"><rect x="36" y="338" width="102" height="30" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="50.0" y="358.0" font-family="Avenir Next, Avenir, sans-serif" font-size="11" font-weight="600" fill="#5651E3" letter-spacing="1.4" text-anchor="start">CREADORES</text>
+</g>
+<text x="151.8" y="358.0" font-family="Avenir Next, Avenir, sans-serif" font-size="12" font-weight="400" fill="#6F6C7D" letter-spacing="0" text-anchor="start">análisis propio de la estructura</text>
+<g transform="rotate(1.5 223.66666666666669 488.0)">
+<rect x="135.66666666666669" y="400" width="176" height="176" rx="3" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="153.7" y="448.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">La home tiene que</text>
+<text x="153.7" y="469.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">responder a: ¿qué</text>
+<text x="153.7" y="490.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">tengo que hacer</text>
+<text x="153.7" y="511.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">hoy?</text>
+</g>
+<circle cx="223.66666666666669" cy="417" r="8" fill="#1E1B2E" opacity="0.15"/><circle cx="223.66666666666669" cy="414" r="8" fill="#5651E3"/><circle cx="221.16666666666669" cy="411.5" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+<g transform="rotate(-2.2 423.0 496.0)">
+<rect x="335.0" y="408" width="176" height="176" rx="3" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="353.0" y="456.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">El guion forma</text>
+<text x="353.0" y="477.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">parte de la tarea,</text>
+<text x="353.0" y="498.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">no es una sección</text>
+<text x="353.0" y="519.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">aparte.</text>
+</g>
+<circle cx="423.0" cy="425" r="8" fill="#1E1B2E" opacity="0.15"/><circle cx="423.0" cy="422" r="8" fill="#807AFE"/><circle cx="420.5" cy="419.5" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+<g transform="rotate(1 622.3333333333334 488.0)">
+<rect x="534.3333333333334" y="400" width="176" height="176" rx="3" fill="#FFFFFF" filter="url(#sh)"/>
+<text x="552.3" y="448.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">La agencia no se</text>
+<text x="552.3" y="469.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">usa a diario: mejor</text>
+<text x="552.3" y="490.0" font-family="Avenir Next, Avenir, sans-serif" font-size="15" font-weight="500" fill="#1E1B2E" letter-spacing="0" text-anchor="start">dentro del perfil.</text>
+</g>
+<circle cx="622.3333333333334" cy="417" r="8" fill="#1E1B2E" opacity="0.15"/><circle cx="622.3333333333334" cy="414" r="8" fill="#5651E3"/><circle cx="619.8333333333334" cy="411.5" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+</svg>

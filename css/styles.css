@@ -1390,3 +1390,27 @@ html.theme-dark .mrow__cat{border-color:#3A3A37;color:#CFCFCB}
 /* v180: ubicación al lado del nombre */
 .mname2 .mloc{font-weight:400;color:#8C8C88}
 html.theme-dark .mname2 .mloc{color:#85857F}
+/* v183 (prueba): jerarquía de texto en escritorio */
+@media (min-width:901px){
+  #mapp .mbox--intro .mname2{font-size:15px !important;font-weight:500 !important}
+  #mapp .mview[data-view="work"] .mrow__t{font-size:16px !important;line-height:20px !important;letter-spacing:-.02em !important}
+  #mapp .mview[data-view="work"] .mrow__d{font-size:13px !important;line-height:17px !important}
+  #mapp .mcontact .mlead{font-size:22px !important;line-height:1.15 !important;letter-spacing:-.025em !important}
+  #pv .pv__d{font-size:18px !important;line-height:1.35 !important;color:#55554F !important;letter-spacing:-.01em !important}
+  html.theme-dark #pv .pv__d{color:#B5B5AF !important}
+  #pv .pvs__txt h2,#pv .sec__title{font-size:24px !important;line-height:1.15 !important;font-weight:500 !important;letter-spacing:-.025em !important;margin:8px 0 14px !important}
+  #pv .pvs__txt p:not(.sec__label){font-size:16px;line-height:1.5}
+  #pv .sec__label{color:#E73B7B !important}
+  html.work-split #pv .pv__in{gap:40px !important}
+}
+/* v184: Grassroots — vídeo y dos gráficas una al lado de la otra */
+#pv .pvs__m:has(> .pvs__video),#pv .pvs__m:has(> .pvs__pair){background:none !important;padding:0 !important;box-shadow:none !important}
+#pv .pvs__video{display:block;width:100%;height:auto;border-radius:14px;background:#000}
+#pv .pvs__pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pv .pvs__pair img{width:100%;aspect-ratio:1.13;object-fit:cover;border-radius:14px;display:block}
+@media (min-width:901px){ #pv .pvs__pair{gap:16px} #pv .pvs__video,#pv .pvs__pair img{border-radius:18px} }
+/* v185: pareja de imágenes con su proporción original (Sione) */
+#pv .pvs__pair--nat img{aspect-ratio:auto;height:auto}
+/* v186: el vídeo como portada del proyecto */
+#pv .pvb--covervid{background:#000 !important;padding:0 !important}
+#pv .pvb--covervid .pvs__video{border-radius:0}
