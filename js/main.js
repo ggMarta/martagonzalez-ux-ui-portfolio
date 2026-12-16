@@ -96,7 +96,7 @@ const setInfo = k => {
     minfo.querySelector('.minfo__d').textContent = el.dataset.desc;
     const g = minfo.querySelector('.minfo__g');
     g.textContent = '';
-    el.dataset.tags.split(/\s+/).filter(Boolean).forEach(t => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = t.replace(/^#/, ''); g.appendChild(c); });
+    el.dataset.tags.split('#').map(t => t.trim()).filter(Boolean).forEach(t => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = t; g.appendChild(c); });
     if (el.dataset.badge) { const br = document.createElement('i'); br.className = 'minfo__br'; g.appendChild(br); }
     if (el.dataset.badge) { const bd = document.createElement('span'); bd.className = 'minfo__badge'; bd.textContent = el.dataset.badge; g.appendChild(bd); }
     fitTitle();
@@ -611,12 +611,18 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   const secs = ['info', 'work', 'contact'].map(id => app.querySelector(`[data-sec="${id}"]`));
   const bar = app.querySelector('.mtop'), right = app.querySelector('.mright');
   const desk = () => innerWidth > 900;
-  const sc = () => desk() ? right : app;
+  const sc = () => app;
+  app.dataset.screen = 'all';   // ordenador: Info, Work y Contact uno debajo de otro, como en móvil
   const mark = t => tabs.forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
   let lock = 0;
   const show = (t, how = 'smooth') => {
-    const el = app.querySelector(`[data-sec="${t}"]`); if (!el) return;
+    let el = app.querySelector(`[data-sec="${t}"]`); if (!el) return;
+    if (desk() && t === 'contact') el = app.querySelector('[data-sec="work"]');   // en ordenador, Contacto está debajo de la lista de Work
     mark(t); lock = performance.now() + 900;
+    if (desk()) {   // ordenador: baja hasta la sección, que queda justo debajo de la barra
+      const y = t === 'info' ? 0 : el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (bar.getBoundingClientRect().bottom - app.getBoundingClientRect().top) - 12;
+      app.scrollTo({ top: Math.max(0, y), behavior: how }); return;
+    }
     const gap = innerWidth > 600 ? 12 : 8, S = sc();
     const y = desk() ? (t === 'info' ? 0 : el.getBoundingClientRect().top - S.getBoundingClientRect().top + S.scrollTop - gap)
                      : (t === 'info' ? 0 : el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - bar.offsetHeight - gap * 2 + 4);
@@ -627,15 +633,16 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   // al hacer scroll, se marca en la barra la sección que tienes delante
   const spy = () => {
     if (performance.now() < lock) return;
-    const S = sc(), line = desk() ? S.getBoundingClientRect().top + 60 : bar.getBoundingClientRect().bottom + 40;
-    let cur = desk() ? 'work' : 'info';
-    secs.forEach(sec => { if (sec && (!desk() || sec.dataset.sec !== 'info') && sec.getBoundingClientRect().top <= line) cur = sec.dataset.sec; });
-    if (S.scrollTop > 10 && S.scrollTop + S.clientHeight >= S.scrollHeight - 4) cur = 'contact';
+    const S = sc(), line = bar.getBoundingClientRect().bottom + 40;
+    let cur = 'info';
+    secs.forEach(sec => { if (sec && sec.offsetParent && sec.getBoundingClientRect().top <= line) cur = sec.dataset.sec; });
+    if (!desk() && S.scrollTop > 10 && S.scrollTop + S.clientHeight >= S.scrollHeight - 4) cur = 'contact';
+    if (desk() && cur === 'work' && tabs.find(b => b.dataset.tab === 'contact')?.classList.contains('is-on')) return;
     if (!tabs.find(b => b.dataset.tab === cur)?.classList.contains('is-on')) mark(cur);
   };
   app.addEventListener('scroll', spy, { passive: true }); right.addEventListener('scroll', spy, { passive: true });
-  setTimeout(spy, 0); addEventListener('load', () => spy());   // cuando ya están pintados los proyectos
-  addEventListener('resize', () => spy());
+  setTimeout(spy, 0); addEventListener('load', () => spy());
+    addEventListener('resize', () => spy());
   // datos de cada proyecto: categorías para el filtro y textos en inglés
   const META = {
     'cuidarse-jugando': { f: 'uxr ui proto', en: 'App that helps children aged 6 to 12 with type 1 diabetes manage their treatment without feeling singled out. Master’s thesis, UX Master at UOC.' },
@@ -643,6 +650,7 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     'sione': { f: 'brand', en: 'Logo and identity for a customer-service company that works with Iberdrola, inspired by energy.' },
     'grassroots': { f: 'motion dir', en: 'Spot for the European Handball Federation, selected for its grassroots sport campaign. I was the creative director.' },
   };
+  const CAT = { 'cuidarse-jugando': 'UX/UI', 'bunny-board': 'UX/UI', 'sione': 'Branding', 'grassroots': 'Motion Graphics' };   // etiqueta de cada proyecto
   const BADGE_EN = 'Selected by the European Handball Federation';
   const slug = el => (el.getAttribute('href') || '').replace(/\.html$/, '');
   const seen = new Set(), projs = [];
@@ -651,12 +659,12 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     const want = list.dataset.list === 'all' ? null : list.dataset.list.split(' ');
     const before = list.querySelector('.mall');
     projs.filter(el => !want || want.includes(slug(el))).forEach(el => {
-      const r = document.createElement('button'); r.type = 'button'; r.className = 'mrow';
+      const r = document.createElement('button'); r.type = 'button'; r.className = 'mrow'; r.dataset.p = el.dataset.p;
       r.dataset.f = META[slug(el)]?.f || '';
       r.innerHTML = '<span class="mrow__img"><img alt="" loading="lazy"></span><span><p class="mrow__t"></p><p class="mrow__d"></p></span>';
       r.querySelector('img').src = el.querySelector('img')?.getAttribute('src') || '';
       r.querySelector('.mrow__t').textContent = el.dataset.name;
-      const d = r.querySelector('.mrow__d'); d.dataset.es = el.dataset.desc; d.dataset.en = META[slug(el)]?.en || el.dataset.desc;
+      const d = r.querySelector('.mrow__d'); d.dataset.es = el.dataset.desc; d.dataset.en = META[slug(el)]?.en || el.dataset.desc; d.textContent = el.dataset.desc; const cat = CAT[slug(el)] || ''; const c = document.createElement('p'); c.className = 'mrow__cat'; c.textContent = cat; c.dataset.es = cat; c.dataset.en = cat; d.after(c);
       if (el.dataset.badge) { const b = document.createElement('span'); b.className = 'mrow__b'; b.dataset.es = el.dataset.badge; b.dataset.en = BADGE_EN; d.after(b); }
       r.addEventListener('click', () => window.__openProject?.(+el.dataset.p, r.querySelector('.mrow__img').getBoundingClientRect()));
       list.insertBefore(r, before);
@@ -737,10 +745,11 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   function sectionsOf(html) {
     const box = document.createElement('div'); box.innerHTML = html;
     const meta = box.querySelector('dl.meta'); if (meta) meta.remove();
-    let secs = [...box.querySelectorAll('section.sec')].map(s => s.innerHTML);
+    let secs = [...box.querySelectorAll('section.sec')].map(s => s.innerHTML).filter(h => h.replace(/<[^>]*>/g, '').trim());   // fuera secciones vacías (p. ej. solo con la ficha)
     if (!secs.length) {
       secs = []; let curS = null;
       [...box.childNodes].forEach(n => {
+        if (n.nodeType === 3 && !n.textContent.trim()) return;   // sin secciones vacías por espacios
         if (n.nodeType === 1 && n.classList.contains('sec__label')) { n.removeAttribute('style'); curS = document.createElement('div'); secs.push(curS); }
         if (!curS) { curS = document.createElement('div'); secs.push(curS); }
         curS.appendChild(n.cloneNode(true));
@@ -755,10 +764,10 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     const body = document.getElementById('body-' + sl)?.innerHTML || '';
     const { meta, secs } = sectionsOf(body);
     const cover = vis.cover || el.querySelector('img')?.getAttribute('src');
-    const tags = (el.dataset.tags || '').split(/\s+/).filter(Boolean).map(t => '<span>' + esc(t.replace(/^#/, '')) + '</span>').join('');
+    const tags = (el.dataset.tags || '').split('#').map(t => t.trim()).filter(Boolean).map(t => '<span>' + esc(t) + '</span>').join('');
     const badge = el.dataset.badge ? '<span class="pv__badge">' + esc(el.dataset.badge) + '</span>' : '';
     let h = `<div class="pvb pvb--hero"><div class="pv__row"><span></span><span class="pv__num">${String(i + 1).padStart(2, '0')} / ${String(N2).padStart(2, '0')}</span></div>
-      <h1 class="pv__t">${esc(el.dataset.name)}</h1><p class="pv__d">${esc(el.dataset.desc)}</p><div class="pv__chips">${tags}${badge}</div></div>`;
+      <h1 class="pv__t">${esc(el.dataset.name)}</h1><p class="pv__d">${esc(el.dataset.intro || el.dataset.desc)}</p><div class="pv__chips">${tags}${badge}</div></div>`;
     if (meta.length) h += `<div class="pvb pv__metabox"><dl class="pv__meta">${meta.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`;
     else h += `<div class="pvb pv__metabox"><dl class="pv__meta"><div><dt>Proyecto</dt><dd>${esc(el.dataset.name)}</dd></div></dl></div>`;
     if (cover) h += `<div class="pvb pvb--cover"><img src="${cover}" alt=""></div>`;
@@ -792,12 +801,16 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     inn.innerHTML = h;
     pv.classList.toggle('is-wide', wide());
   }
-  const wide = () => innerWidth > 900;
+  const split = () => document.documentElement.classList.contains('work-split');
+  const wide = () => innerWidth > 900 && !split();
   let wasWide = wide();
   addEventListener('resize', () => { if (wide() !== wasWide) { wasWide = wide(); if (cur >= 0) build(cur); } });
+  let lastSel = 0;
+  const markRow = i => app.querySelectorAll('.mview[data-view="work"] .mrow').forEach(r => r.classList.toggle('is-sel', split() && +r.dataset.p === +projs[i].dataset.p));
   function open(i, push = true) {
     if (i < 0 || i >= N2) return;
-    build(i); cur = i; syncF?.();
+    build(i); cur = i; lastSel = i; syncF?.(); markRow(i);
+    if (split()) { push = false; try { history.replaceState({ pv: i }, '', '#' + slug(projs[i])); } catch (err) {} }
     if (push) { try { history.pushState({ pv: i }, '', '#' + slug(projs[i])); pushed = true; } catch (err) {} }
     pv.hidden = false; pv.scrollTop = 0; pv.classList.remove('is-in'); pv.offsetWidth; pv.classList.add('is-in');
     document.documentElement.classList.add('is-pv');
@@ -825,12 +838,22 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     hide(tab);
   }
   window.__openProject = p => open(projs.findIndex(el => +el.dataset.p === p));
+  // ordenador, pantalla Work: lista a la izquierda y el proyecto elegido a la derecha (sin salir de la pantalla)
+  window.__pvSplit = {
+    enter() { document.documentElement.classList.add('work-split'); const h = location.hash; open(lastSel, false); if (!h) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} } },
+    leave() {
+      if (!split()) return;
+      document.documentElement.classList.remove('work-split');
+      pv.hidden = true; cur = -1; document.documentElement.classList.remove('is-pv'); markRow(-1);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    }
+  };
   const fnav = pv.querySelector('.pv__fnav'), [fPrev, fNext] = fnav.querySelectorAll('.pv__fb:not(.pv__fb--back)'), fBack = fnav.querySelector('.pv__fb--back');
   // «Volver» se queda arriba en su sitio; cuando sale de la pantalla, aparece abajo con los otros botones
   const fbIO = new IntersectionObserver(es => es.forEach(en => { fBack.hidden = en.isIntersecting; }), { root: pv });
   const watchBack = () => { fbIO.disconnect(); fBack.hidden = true; const hb = inn.querySelector('.pvb--hero .pv__back'); if (hb) fbIO.observe(hb); };
   const syncF = () => { watchBack(); fPrev.hidden = cur <= 0; fNext.hidden = cur >= N2 - 1; if (cur > 0) fPrev.title = projs[cur - 1].dataset.name; if (cur < N2 - 1) fNext.title = projs[cur + 1].dataset.name; };
-  const goStep = j => { if (j < 0 || j >= N2) return; build(j); cur = j; syncF(); try { history.replaceState({ pv: j }, '', '#' + slug(projs[j])); } catch (err) {} pv.scrollTo({ top: 0 }); pv.classList.remove('is-in'); pv.offsetWidth; pv.classList.add('is-in'); };
+  const goStep = j => { if (j < 0 || j >= N2) return; build(j); cur = j; lastSel = j; syncF(); markRow(j); try { history.replaceState({ pv: j }, '', '#' + slug(projs[j])); } catch (err) {} pv.scrollTo({ top: 0 }); pv.classList.remove('is-in'); pv.offsetWidth; pv.classList.add('is-in'); };
   fnav.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(cur + +b.dataset.step); });
   let fT = 0;
   pv.addEventListener('scroll', () => { fnav.classList.add('is-away'); clearTimeout(fT); fT = setTimeout(() => fnav.classList.remove('is-away'), 450); }, { passive: true, capture: true });   // también al bajar dentro de las columnas
@@ -847,14 +870,25 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const z = document.querySelector('.pvz'); if (z) { z.remove(); return; }
-    if (cur >= 0) close();
+    if (cur >= 0 && !split()) close();
   });
   addEventListener('popstate', () => {
     const i = projs.findIndex(el => '#' + slug(el) === location.hash);
     if (i >= 0) { if (i !== cur) open(i, false); } else if (cur >= 0) { pushed = false; hide(); }
   });
   const i0 = projs.findIndex(el => '#' + slug(el) === location.hash);
-  if (i0 >= 0) open(i0, false);
+  // ordenador: el proyecto vive dentro de la sección Work (lista a la izquierda, tarjeta grande a la derecha)
+  const workSec = app.querySelector('.mview[data-view="work"]'), pvHome = pv.parentNode, pvNext = pv.nextSibling;
+  const cBox = app.querySelector('.mcontact'), cHome = cBox.parentNode, cNext = cBox.nextSibling;
+  let isDesk = null;
+  const place = () => {
+    const d = innerWidth > 900; if (d === isDesk) return; isDesk = d;
+    if (d) { workSec.appendChild(pv); workSec.insertBefore(cBox, pv); window.__pvSplit.enter(); }
+    else { window.__pvSplit.leave(); pvHome.insertBefore(pv, pvNext); cHome.insertBefore(cBox, cNext); }
+  };
+  if (i0 >= 0) lastSel = i0;
+  place(); addEventListener('resize', place);
+  if (i0 >= 0) { if (innerWidth > 900) { const go = () => window.__goSec?.('work'); setTimeout(go, 60); addEventListener('load', () => setTimeout(go, 60)); } else open(i0, false); }
 })();
 
 // ---------- Pizarra de Contact ----------
