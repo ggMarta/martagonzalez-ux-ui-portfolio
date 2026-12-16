@@ -617,7 +617,7 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   let lock = 0;
   const show = (t, how = 'smooth') => {
     let el = app.querySelector(`[data-sec="${t}"]`); if (!el) return;
-    if (desk() && t === 'contact') el = app.querySelector('[data-sec="work"]');   // en ordenador, Contacto está debajo de la lista de Work
+    if (desk() && document.documentElement.classList.contains('work-split')) { window.__pvSplit?.leave(); }   // ordenador: al salir del proyecto se vuelve a la página (Info, rejilla de Work, Contacto)
     mark(t); lock = performance.now() + 900;
     if (desk()) {   // ordenador: baja hasta la sección, que queda justo debajo de la barra
       const y = t === 'info' ? 0 : el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (bar.getBoundingClientRect().bottom - app.getBoundingClientRect().top) - 12;
@@ -636,7 +636,7 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     const S = sc(), line = bar.getBoundingClientRect().bottom + 40;
     let cur = 'info';
     secs.forEach(sec => { if (sec && sec.offsetParent && sec.getBoundingClientRect().top <= line) cur = sec.dataset.sec; });
-    if (!desk() && S.scrollTop > 10 && S.scrollTop + S.clientHeight >= S.scrollHeight - 4) cur = 'contact';
+    if ((!desk() || !document.documentElement.classList.contains('work-split')) && S.scrollTop > 10 && S.scrollTop + S.clientHeight >= S.scrollHeight - 4) cur = 'contact';
     if (desk() && cur === 'work' && tabs.find(b => b.dataset.tab === 'contact')?.classList.contains('is-on')) return;
     if (!tabs.find(b => b.dataset.tab === cur)?.classList.contains('is-on')) mark(cur);
   };
@@ -774,10 +774,14 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     else h += `<div class="pvb pv__metabox"><dl class="pv__meta"><div><dt>Proyecto</dt><dd>${esc(el.dataset.name)}</dd></div></dl></div>`;
     if (vis.coverHtml) h += `<div class="pvb pvb--cover pvb--covervid">${vis.coverHtml}</div>`;   // p. ej. Grassroots: el vídeo hace de portada
     else if (cover) h += `<div class="pvb pvb--cover"><img src="${cover}" alt=""></div>`;
+    let carry = '';   // texto de una sección sin imágenes: se junta con la siguiente (p. ej. Reto + Solución), así las fotos suben y no queda hueco
     secs.forEach((sh, k) => {
       const media = (vis.sections && vis.sections[k]) || [];
+      const nextMedia = (vis.sections && vis.sections[k + 1]) || [];
+      if (!media.length && nextMedia.length && k + 1 < secs.length) { carry += `<div class="pvs__part">${sh}</div>`; return; }
+      const txt = carry ? carry + `<div class="pvs__part">${sh}</div>` : sh; carry = '';
       const m = media.map(x => x.img ? `<div class="pvs__m"><img src="${x.img}" alt="" loading="lazy"></div>` : `<div class="pvs__m">${x.html || ''}</div>`).join('');
-      h += `<section class="pvs${media.length ? '' : ' pvs--solo'}${media.length > 3 ? ' pvs--many' : ''}"><div class="pvb pvs__txt">${sh}</div>${m ? `<div class="pvs__media">${m}</div>` : ''}</section>`;
+      h += `<section class="pvs${media.length ? '' : ' pvs--solo'}${media.length > 3 ? ' pvs--many' : ''}"><div class="pvb pvs__txt">${txt}</div>${m ? `<div class="pvs__media">${m}</div>` : ''}</section>`;
     });
     const nb = (j, lab) => j < 0 || j >= N2 ? `<button type="button" class="pv__nb" hidden></button>` :
       `<button type="button" class="pv__nb" data-go-p="${j}"><img src="${projs[j].querySelector('img')?.getAttribute('src') || ''}" alt=""><span>${lab}</span><b>${esc(projs[j].dataset.name)}</b></button>`;
@@ -840,7 +844,16 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     } catch (err) {}
     hide(tab);
   }
-  window.__openProject = p => open(projs.findIndex(el => +el.dataset.p === p));
+  window.__openProject = p => {
+    const i = projs.findIndex(el => +el.dataset.p === p);
+    if (innerWidth > 900) {   // ordenador: al elegir un proyecto se pasa a la vista lista + proyecto
+      lastSel = i; window.__pvSplit.enter(); open(i, false);
+      try { history.replaceState({ pv: i }, '', '#' + slug(projs[i])); } catch (err) {}
+      app.scrollTo({ top: 0 }); app.querySelectorAll('.mtop [data-tab]').forEach(b => { const on = b.dataset.tab === 'work'; b.classList.toggle('is-on', on); });
+      return;
+    }
+    open(i);
+  };
   // ordenador, pantalla Work: lista a la izquierda y el proyecto elegido a la derecha (sin salir de la pantalla)
   window.__pvSplit = {
     enter() { document.documentElement.classList.add('work-split'); const h = location.hash; open(lastSel, false); if (!h) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} } },
@@ -886,12 +899,12 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   let isDesk = null;
   const place = () => {
     const d = innerWidth > 900; if (d === isDesk) return; isDesk = d;
-    if (d) { workSec.appendChild(pv); workSec.insertBefore(cBox, pv); window.__pvSplit.enter(); }
-    else { window.__pvSplit.leave(); pvHome.insertBefore(pv, pvNext); cHome.insertBefore(cBox, cNext); }
+    if (d) { workSec.appendChild(pv); }
+    else { window.__pvSplit.leave(); pvHome.insertBefore(pv, pvNext); }
   };
   if (i0 >= 0) lastSel = i0;
   place(); addEventListener('resize', place);
-  if (i0 >= 0) { if (innerWidth > 900) { const go = () => window.__goSec?.('work'); setTimeout(go, 60); addEventListener('load', () => setTimeout(go, 60)); } else open(i0, false); }
+  if (i0 >= 0) { if (innerWidth > 900) window.__openProject(+projs[i0].dataset.p); else open(i0, false); }
 })();
 
 // ---------- Pizarra de Contact ----------
@@ -959,4 +972,137 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
   set(saved === 'dark', false);
   document.querySelectorAll('.mtheme').forEach(b => b.addEventListener('click', () => set(!root.classList.contains('theme-dark'), true)));
   document.querySelectorAll('.mlang button').forEach(b => b.addEventListener('click', () => setTimeout(label)));
+})();
+
+// ordenador: dentro de un proyecto, el :) se cambia por «Volver» (vuelve a la rejilla de Work)
+document.querySelector('.mtop__back')?.addEventListener('click', () => window.__goSec?.('work'));
+
+// ---------- Herramientas con gravedad (solo ordenador): cuerpos rígidos con forma de píldora que giran ----------
+(() => {
+  const side = document.querySelector('.minfo-side'); if (!side) return;
+  const ul = side.querySelector('.mside__chips'), items = [...ul.children];
+  const mq = matchMedia('(min-width: 901px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = 0.42, E = 0.15, MU = 0.5, SUB = 2;
+  let B = [], W = 0, H = 0, raf = 0, running = false, grab = null;
+  const cross = (ax, ay, bx, by) => ax * by - ay * bx;
+  const ends = b => { const c = Math.cos(b.a) * b.L, s = Math.sin(b.a) * b.L; return [b.x - c, b.y - s, b.x + c, b.y + s]; };
+  // punto más cercano entre dos segmentos
+  const closest = (p1x, p1y, q1x, q1y, p2x, p2y, q2x, q2y) => {
+    const d1x = q1x - p1x, d1y = q1y - p1y, d2x = q2x - p2x, d2y = q2y - p2y, rx = p1x - p2x, ry = p1y - p2y;
+    const a = d1x * d1x + d1y * d1y, e = d2x * d2x + d2y * d2y, f = d2x * rx + d2y * ry;
+    let s, t; const c = d1x * rx + d1y * ry, bb = d1x * d2x + d1y * d2y, den = a * e - bb * bb;
+    s = den > 1e-6 ? Math.min(1, Math.max(0, (bb * f - c * e) / den)) : 0;
+    t = (bb * s + f) / e;
+    if (t < 0) { t = 0; s = Math.min(1, Math.max(0, -c / a)); } else if (t > 1) { t = 1; s = Math.min(1, Math.max(0, (bb - c) / a)); }
+    return [p1x + d1x * s, p1y + d1y * s, p2x + d2x * t, p2y + d2y * t];
+  };
+  const impulse = (a, b, px, py, nx, ny, pen) => {   // b puede ser null (pared)
+    const rax = px - a.x, ray = py - a.y, rbx = b ? px - b.x : 0, rby = b ? py - b.y : 0;
+    const va_x = a.vx - a.w * ray, va_y = a.vy + a.w * rax;
+    const vb_x = b ? b.vx - b.w * rby : 0, vb_y = b ? b.vy + b.w * rbx : 0;
+    const rvx = vb_x - va_x, rvy = vb_y - va_y, vn = rvx * nx + rvy * ny;
+    const ia = a.im, ib = b ? b.im : 0, Ia = a.iI, Ib = b ? b.iI : 0;
+    const ran = cross(rax, ray, nx, ny), rbn = cross(rbx, rby, nx, ny);
+    const k = ia + ib + ran * ran * Ia + rbn * rbn * Ib; if (k <= 0) return;
+    if (vn < 0) {
+      const j = -(1 + E) * vn / k;
+      a.vx -= j * nx * ia; a.vy -= j * ny * ia; a.w -= ran * j * Ia;
+      if (b) { b.vx += j * nx * ib; b.vy += j * ny * ib; b.w += rbn * j * Ib; }
+      const tx = -ny, ty = nx, vt = rvx * tx + rvy * ty;
+      const rat = cross(rax, ray, tx, ty), rbt = cross(rbx, rby, tx, ty);
+      const kt = ia + ib + rat * rat * Ia + rbt * rbt * Ib;
+      let jt = -vt / kt; jt = Math.max(-MU * j, Math.min(MU * j, jt));
+      a.vx -= jt * tx * ia; a.vy -= jt * ty * ia; a.w -= rat * jt * Ia;
+      if (b) { b.vx += jt * tx * ib; b.vy += jt * ty * ib; b.w += rbt * jt * Ib; }
+    }
+    const corr = Math.max(0, pen - 0.3) * 0.5 / (ia + ib || 1);   // que no se queden metidas una en otra
+    a.x -= nx * corr * ia; a.y -= ny * corr * ia; if (b) { b.x += nx * corr * ib; b.y += ny * corr * ib; }
+  };
+  const solve = () => {
+    for (const b of B) {   // paredes: suelo, lados y techo
+      const [x1, y1, x2, y2] = ends(b);
+      for (const [px, py] of [[x1, y1], [x2, y2]]) {
+        if (py + b.r > H) impulse(b, null, px, py + b.r, 0, 1, py + b.r - H);
+        if (px - b.r < 0) impulse(b, null, px - b.r, py, -1, 0, b.r - px);
+        if (px + b.r > W) impulse(b, null, px + b.r, py, 1, 0, px + b.r - W);
+        if (b.in && py - b.r < 0) impulse(b, null, px, py - b.r, 0, -1, -(py - b.r));   // techo: no se salen por arriba
+      }
+    }
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+      const a = B[i], c = B[j];
+      if (Math.abs(a.x - c.x) > a.L + c.L + a.r + c.r || Math.abs(a.y - c.y) > a.L + c.L + a.r + c.r) continue;
+      const [ax1, ay1, ax2, ay2] = ends(a), [cx1, cy1, cx2, cy2] = ends(c);
+      const [pax, pay, pcx, pcy] = closest(ax1, ay1, ax2, ay2, cx1, cy1, cx2, cy2);
+      let dx = pcx - pax, dy = pcy - pay, d = Math.hypot(dx, dy), R = a.r + c.r;
+      if (d >= R) continue;
+      if (d < 1e-4) { dx = 0; dy = 1; d = 1e-4; }
+      const nx = dx / d, ny = dy / d;
+      impulse(a, c, pax + nx * a.r, pay + ny * a.r, nx, ny, R - d);
+    }
+  };
+  const step = () => {
+    for (let s = 0; s < SUB; s++) {
+      const g = G / SUB;
+      for (const b of B) { b.vy += g; }
+      if (grab) {   // arrastrar desde el punto donde se cogió: la píldora cuelga y gira
+        const b = grab.b, c = Math.cos(b.a), sn = Math.sin(b.a);
+        const gx = b.x + grab.lx * c - grab.ly * sn, gy = b.y + grab.lx * sn + grab.ly * c;
+        const rx = gx - b.x, ry = gy - b.y;
+        const vgx = b.vx - b.w * ry, vgy = b.vy + b.w * rx;
+        const dvx = (grab.mx - gx) * 0.25 - vgx, dvy = (grab.my - gy) * 0.25 - vgy;
+        b.vx += dvx * 0.5; b.vy += dvy * 0.5; b.w += cross(rx, ry, dvx, dvy) * b.iI / b.im * 0.25 / (rx * rx + ry * ry + 400) * 40;
+      }
+      for (let it = 0; it < 6; it++) solve();
+      for (const b of B) {
+        b.vx *= 0.998; b.vy *= 0.998; b.w *= 0.985;
+        b.x += b.vx / SUB; b.y += b.vy / SUB; b.a += b.w / SUB;
+        if (!b.in && b.y - b.r - Math.abs(Math.sin(b.a)) * b.L > 2) b.in = true;
+      }
+    }
+    for (const b of B) b.el.style.transform = `translate(${(b.x - b.hw).toFixed(1)}px,${(b.y - b.r).toFixed(1)}px) rotate(${b.a.toFixed(3)}rad)`;
+    raf = requestAnimationFrame(step);
+  };
+  const layout = () => {
+    side.classList.add('is-phys');
+    W = ul.clientWidth; H = ul.clientHeight;
+    B = items.map((el, i) => {
+      const w = el.offsetWidth, h = el.offsetHeight, r = h / 2, m = w * h / 1000;
+      return { el, hw: w / 2, r, L: Math.max(0, w / 2 - r), x: r + w / 2 + Math.random() * Math.max(1, W - w - 2 * r), y: -40 - i * (h + 14) - Math.random() * 30,
+               vx: (Math.random() - .5) * 2, vy: 0, a: (Math.random() - .5) * 0.8, w: (Math.random() - .5) * 0.04, im: 1 / m, iI: 1 / (m * (w * w + h * h) / 12) };
+    });
+    if (calm) {   // sin animación: dejarlas caer en un instante
+      for (let k = 0; k < 600; k++) { for (const b of B) b.vy += G; for (let it = 0; it < 6; it++) solve(); for (const b of B) { b.vx *= .9; b.vy *= .9; b.w *= .9; b.x += b.vx; b.y += b.vy; b.a += b.w; } }
+    }
+    B.forEach(b => { b.el.style.transformOrigin = `${b.hw}px ${b.r}px`; b.el.style.transform = `translate(${(b.x - b.hw).toFixed(1)}px,${(b.y - b.r).toFixed(1)}px) rotate(${b.a.toFixed(3)}rad)`; });
+  };
+  const start = () => { if (running) return; running = true; raf = requestAnimationFrame(step); };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  const local = e => { const r = ul.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  ul.addEventListener('pointerdown', e => {
+    const b = B.find(x => x.el === e.target.closest('li')); if (!b) return;
+    e.preventDefault(); b.el.setPointerCapture(e.pointerId); b.el.classList.add('is-drag');
+    const [mx, my] = local(e), c = Math.cos(-b.a), s = Math.sin(-b.a), dx = mx - b.x, dy = my - b.y;
+    grab = { b, lx: dx * c - dy * s, ly: dx * s + dy * c, mx, my }; start();
+  });
+  ul.addEventListener('pointermove', e => { if (!grab) return; [grab.mx, grab.my] = local(e); grab.my = Math.max(grab.b.r, grab.my); });
+  const up = () => { if (!grab) return; grab.b.el.classList.remove('is-drag'); grab = null; };
+  ul.addEventListener('pointerup', up); ul.addEventListener('pointercancel', up);
+  // al hacer scroll se zarandean, como si la tarjeta se moviera
+  let lastY = null;
+  const onScroll = e => {
+    if (!running || calm) return;
+    const el = e.target === document ? document.scrollingElement : e.target, y = el.scrollTop;
+    if (lastY !== null) { const dy = Math.max(-60, Math.min(60, y - lastY)); for (const b of B) { b.vy += dy * 0.22; b.w += (Math.random() - .5) * Math.abs(dy) * 0.004; } }
+    lastY = y;
+  };
+  document.getElementById('mapp')?.addEventListener('scroll', onScroll, { passive: true }); addEventListener('scroll', onScroll, { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(en => { if (!mq.matches) return; en.isIntersecting ? start() : stop(); }));
+  const setup = () => {
+    stop();
+    if (mq.matches) { layout(); io.observe(side); }
+    else { io.unobserve(side); side.classList.remove('is-phys'); items.forEach(el => { el.style.transform = ''; el.style.transformOrigin = ''; }); }
+  };
+  addEventListener('load', setup); mq.addEventListener('change', setup);
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (mq.matches && (Math.abs(ul.clientWidth - W) > 2 || Math.abs(ul.clientHeight - H) > 2)) setup(); }, 200); });
+  if (document.readyState === 'complete') setup();
 })();

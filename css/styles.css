@@ -1414,3 +1414,98 @@ html.theme-dark .mname2 .mloc{color:#85857F}
 /* v186: el vídeo como portada del proyecto */
 #pv .pvb--covervid{background:#000 !important;padding:0 !important}
 #pv .pvb--covervid .pvs__video{border-radius:0}
+/* v189: escritorio — título más pequeño, sin «01 / 04», y las tres fichas en una fila debajo de la descripción */
+@media (min-width:901px){
+  #pv .pv__row{display:none !important}
+  #pv .pv__t{font-size:clamp(34px,3.6vw,52px) !important;margin-top:4px !important;letter-spacing:-.035em !important}
+  #pv .pvb--hero{grid-column:1 / -1 !important;min-height:0 !important}
+  #pv .pv__metabox{grid-column:1 / -1 !important;display:block !important}
+  #pv .pv__meta{grid-template-columns:repeat(3,1fr) !important;gap:8px !important}
+}
+/* v191: Reto y Solución en la misma columna de texto, las fotos empiezan arriba */
+#pv .pvs__part + .pvs__part{margin-top:32px}
+/* v192: proyecto seleccionado sin borde rosa, la tarjeta se pone gris */
+#mapp .mview[data-view="work"] .mrow.is-sel{box-shadow:none !important;background:#EDEDEA !important}
+html.theme-dark #mapp .mview[data-view="work"] .mrow.is-sel{background:#2B2B2B !important}
+/* v193 (prueba galería): ordenador — inicio con Info, rejilla de proyectos y Contacto; al entrar, lista + proyecto */
+@media (min-width:901px){
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="contact"]{display:block !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"]{display:block !important;height:auto !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] > .mbox--list{width:auto !important;max-height:none !important;overflow:visible !important;display:grid !important;grid-template-columns:1fr 1fr;gap:12px;padding:12px !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow{flex-direction:column !important;align-items:stretch !important;gap:14px !important;padding:12px 12px 22px !important;background:#fff !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__img{width:100% !important;height:auto !important;aspect-ratio:1.46 !important;border-radius:14px}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__img img{width:100%;height:100%;object-fit:cover}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow > span:last-child{padding:0 4px}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__t{font-size:clamp(22px,2vw,28px) !important;line-height:1.15 !important;letter-spacing:-.025em !important;margin:0 0 8px !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__d{font-size:16px !important;line-height:1.4 !important;-webkit-line-clamp:3 !important}
+  html.theme-dark:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow{background:#1C1C1C !important}
+  html:not(.work-split) #mapp .mview[data-view="work"] .pv{display:none !important}
+  /* dentro de un proyecto: sin Info ni Contacto, solo lista + proyecto */
+  html.work-split #mapp[data-screen="all"] > .mbox--intro,html.work-split #mapp[data-screen="all"] .mview[data-view="contact"]{display:none !important}
+}
+/* v193b: Contacto en la galería — frase grande y enlaces en fila, alto según el contenido */
+@media (min-width:901px){
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="contact"] > .mcontact{min-height:0 !important;padding:32px !important;display:block}
+  html:not(.work-split) #mapp[data-screen="all"] .mcontact .mlead{font-size:clamp(28px,3.2vw,46px) !important;line-height:1.08 !important;letter-spacing:-.03em !important;max-width:18ch !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mcontact .mcsoc{flex-direction:row !important;gap:8px;margin-top:28px;max-width:640px}
+  html:not(.work-split) #mapp[data-screen="all"] .mcontact .mcsoc .mcopy{flex:1 !important;width:auto;height:48px !important;font-size:15px !important}
+}
+/* v194: galería con las cuatro tarjetas en una fila, más pequeñas */
+@media (min-width:901px){
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] > .mbox--list{grid-template-columns:repeat(4,1fr) !important;gap:10px !important;padding:10px !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow{gap:10px !important;padding:8px 8px 16px !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__img{aspect-ratio:1.2 !important;border-radius:12px}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__t{font-size:clamp(16px,1.35vw,20px) !important;margin:0 0 6px !important}
+  html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__d{font-size:13.5px !important;line-height:1.4 !important}
+}
+/* v195: escritorio — a la derecha de la tarjeta de Info, herramientas y formación */
+.minfo-side{display:none}
+@media (min-width:901px){
+  #mapp .mbox--intro{position:relative}
+  #mapp .mbox--intro .mintro{max-width:calc(100% - 400px) !important}
+  .minfo-side{display:flex;flex-direction:column;gap:22px;position:absolute;right:32px;bottom:32px;width:min(330px,30%)}
+  .mside__k{font:400 10.5px/14px 'Space Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em;color:#8C8C88;margin:0 0 10px}
+  .mside__chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .mside__chips li{font:400 13px/1 var(--sans);padding:8px 12px;border-radius:999px;background:#F4F4F2;color:#1E1E1E}
+  .mside__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .mside__list li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F4F2;font:400 13.5px/1.3 var(--sans)}
+  .mside__list b{font-weight:500}
+  .mside__list span{color:#8C8C88;white-space:nowrap}
+  html.theme-dark .mside__chips li,html.theme-dark .mside__list li{background:#262626;color:#EDEDEA}
+}
+/* v196: título de Info un poco más pequeño en escritorio */
+@media (min-width:901px){ #mapp .mbox--intro .mintro{font-size:clamp(36px,3.9vw,58px) !important;line-height:1.05 !important} }
+/* v197: la frase de Info en dos párrafos */
+#mapp .mbox--intro .mintro{white-space:pre-line}
+/* v197b: título corto y debajo un párrafo */
+#mapp .mbox--intro .mintro2{margin:12px 0 0;font:400 17px/1.35 var(--sans);letter-spacing:-.01em;color:#55554F;max-width:34ch}
+html.theme-dark #mapp .mbox--intro .mintro2{color:#B5B5AF}
+#mapp .mbox--intro .mintro2 + .mbtn,#mapp .mbox--intro .mintro2 ~ .mbtn{margin-top:20px}
+@media (min-width:901px){ #mapp .mbox--intro .mintro2{font-size:clamp(18px,1.6vw,24px);margin-top:16px} }
+/* v199: en escritorio, dentro de un proyecto el :) pasa a ser «Volver» */
+.mtop__back{display:none !important}
+@media (min-width:901px){
+  html.work-split #mapp .mtop .mtop__logo{display:none !important}
+  html.work-split #mapp .mtop .mtop__back{display:inline-flex !important}
+}
+/* v201: herramientas con gravedad (escritorio) — caen al fondo de la tarjeta y se pueden arrastrar */
+@media (min-width:901px){
+  .minfo-side.is-phys{top:24px;bottom:24px;right:24px;width:min(380px,32%);display:block}
+  .minfo-side.is-phys .mside__g{position:absolute;inset:0}
+  .minfo-side.is-phys .mside__k{position:absolute;left:8px;top:48px;margin:0}
+  .minfo-side.is-phys .mside__chips{position:absolute;inset:0;display:block}
+  .minfo-side.is-phys .mside__chips li{position:absolute;left:0;top:0;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform;white-space:nowrap;font-size:14px;padding:10px 16px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .minfo-side.is-phys .mside__chips li.is-drag{cursor:grabbing;background:#E73B7B;color:#fff;z-index:2}
+}
+/* v202: al pasar el ratón por un proyecto, sin contorno rosa: la tarjeta se pone gris */
+@media (hover:hover){
+  html #mapp[data-screen] .mview .mrow:hover,html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow:hover{box-shadow:none !important;background:#EDEDEA !important}
+  html.theme-dark #mapp[data-screen] .mview .mrow:hover,html.theme-dark:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow:hover{background:#2B2B2B !important}
+}
+/* v203: herramientas dentro de la tarjeta (sin salir por arriba), sin el texto «Herramientas», y sin tapar el botón de modo oscuro */
+@media (min-width:901px){
+  .minfo-side.is-phys{top:72px !important;pointer-events:none}
+  .minfo-side.is-phys .mside__chips{overflow:hidden;pointer-events:none}
+  .minfo-side.is-phys .mside__chips li{pointer-events:auto}
+  .minfo-side .mside__k{display:none !important}
+}
