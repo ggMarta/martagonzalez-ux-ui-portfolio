@@ -1,6 +1,0 @@
-arbol-contenidos.png
-benchmark.png
-modos.png
-proto-personas.png
-user-journey.png
-validacion.png
