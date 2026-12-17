@@ -1,4 +1,4 @@
-/* Marta González · portfolio — estilos */
+
 :root{
   --bg:#FFFFFF;
   --ink:#14141E;
@@ -1519,3 +1519,49 @@ html.theme-dark #mapp .mrow:hover{background:#2B2B2B !important}
   #pv .pv__metabox{grid-column:1 / -1 !important;display:block !important}
   #pv .pv__meta{grid-template-columns:repeat(3,1fr) !important;gap:8px !important}
 }
+/* v205: sin la ilustración de estrellas en Contacto */
+.mspark{display:none !important}
+/* v206: Inter (más legible) en la descripción gris de las tarjetas y en los textos de dentro de los proyectos; Inter Tight sigue en títulos y resto */
+#mapp .mrow__d,.pvL__ct > span,.pv .pv__d,.pv .pvs__txt p:not(.sec__label),.pv .pvs__txt li{font-family:'Inter','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;letter-spacing:-.005em}
+/* v207: Contacto sin pizarra */
+.mcontact.mboard--w{cursor:auto !important;touch-action:auto !important}
+.mcontact.mboard--w canvas,.mcontact.mboard--w .mboard__hint{display:none !important}
+/* v208: en móvil el correo y LinkedIn caen con gravedad dentro de la tarjeta de Contacto */
+@media (max-width:900px){
+  #mapp .mcontact.mboard--w{min-height:230px !important}
+  #mapp .mcontact.is-phys-m .mcsoc{display:block !important;position:absolute !important;inset:0;margin:0 !important;max-width:none !important;overflow:hidden;pointer-events:none;z-index:2 !important}
+  #mapp .mcontact.is-phys-m .mcsoc .mcopy{position:absolute !important;left:0;top:0;flex:none !important;width:auto !important;max-width:none !important;height:44px !important;padding:0 18px !important;gap:10px;font-size:14px !important;background:#fff;white-space:nowrap;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;pointer-events:auto}
+  html.theme-dark #mapp .mcontact.is-phys-m .mcsoc .mcopy{background:#1C1C1C}
+  #mapp .mcontact.is-phys-m .mcsoc .mcopy.is-drag{background:#E73B7B !important;color:#fff !important;border-color:#E73B7B !important}
+}
+/* v210: en ordenador se vuelve a poder pintar en Contacto (sin el texto de aviso) */
+@media (min-width:901px){ .mcontact.mboard--w canvas{display:block !important} }
+/* v211: en móvil el correo y LinkedIn no se arrastran, solo se mueven con el scroll */
+@media (max-width:900px){ #mapp .mcontact.is-phys-m .mcsoc .mcopy{cursor:pointer !important;touch-action:manipulation !important;user-select:auto;-webkit-user-select:auto} }
+/* v212: correo y LinkedIn se ponen rosas con el texto blanco al pasar el ratón o al pulsar, en todas las pantallas */
+#mapp .mcopy{transition:background-color .15s,color .15s}
+@media (hover:hover){ #mapp .mcopy:hover,html.theme-dark #mapp .mcopy:hover{background:#E73B7B !important;color:#fff !important;border-color:#E73B7B !important} }
+#mapp .mcopy:active,#mapp .mcopy.is-ok,#mapp .mcopy:focus-visible,html.theme-dark #mapp .mcopy:active,html.theme-dark #mapp .mcopy.is-ok,html.theme-dark #mapp .mcopy:focus-visible{background:#E73B7B !important;color:#fff !important;border-color:#E73B7B !important}
+#mapp .mcopy:hover svg,#mapp .mcopy:active svg,#mapp .mcopy.is-ok svg{stroke:#fff !important}
+/* v213: aviso «¡Copiado!» al copiar el correo */
+.mtoast{position:fixed;left:50%;top:0;white-space:nowrap;z-index:9999;transform:translate(-50%,8px);opacity:0;pointer-events:none;padding:12px 20px;border-radius:999px;background:#E73B7B;color:#fff;font:500 14px/1 var(--sans);box-shadow:0 6px 20px rgba(231,59,123,.3);transition:opacity .2s,transform .2s}
+.mtoast.is-on{opacity:1;transform:translate(-50%,0)}
+/* v215: el logo de las estrellas en lugar del «:)» */
+#mapp .mtop__logo svg.mtop__stars,.mtop__logo svg.mtop__stars{display:block;width:auto !important;height:20px !important;fill:currentColor !important}
+@media (min-width:601px){ #mapp .mtop__logo svg.mtop__stars,.mtop__logo svg.mtop__stars{height:22px !important} }
+.mtop__smile{line-height:0 !important}
+@media (hover:hover){ .mtop__logo:hover .mtop__smile{transform:rotate(-10deg) scale(1.06) !important;color:#E73B7B !important} }
+/* v216: una estrella con las puntas redondeadas en lugar del dibujo largo */
+#mapp .mtop__logo svg.mtop__star,.mtop__logo svg.mtop__star{width:22px !important;height:22px !important;stroke:currentColor}
+@media (min-width:601px){ #mapp .mtop__logo svg.mtop__star,.mtop__logo svg.mtop__star{width:24px !important;height:24px !important} }
+@media (hover:hover){ .mtop__logo:hover .mtop__smile{transform:rotate(72deg) !important;color:#E73B7B !important} }
+/* v218: «Descargar CV» se pone rosa al pasar el ratón o al pulsar (la flecha en un círculo blanco y baja un poco) */
+.mbtn{transition:background-color .15s,color .15s}
+.mbtn .mbtn__ar svg{transition:transform .2s}
+@media (hover:hover){
+  .mbtn:hover,html.theme-dark .mbtn:hover{background:#E73B7B !important;color:#fff !important}
+  .mbtn:hover .mbtn__ar{background:#fff !important;color:#E73B7B !important}
+  .mbtn:hover .mbtn__ar svg{transform:translateY(2px)}
+}
+.mbtn:active,.mbtn:focus-visible,html.theme-dark .mbtn:active,html.theme-dark .mbtn:focus-visible{background:#E73B7B !important;color:#fff !important}
+.mbtn:active .mbtn__ar,.mbtn:focus-visible .mbtn__ar{background:#fff !important;color:#E73B7B !important}

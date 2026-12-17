@@ -1,4 +1,4 @@
-// Marta González · portfolio — interacción
+
 /* ---------- Cursor rosa: sigue al ratón y crece sobre enlaces y botones ---------- */
 (function(){
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
@@ -686,7 +686,7 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     document.documentElement.lang = l;
     app.querySelectorAll('[data-es]').forEach(n => { n.textContent = n.dataset[l] || n.dataset.es; });
     app.querySelectorAll('[data-ph-es]').forEach(n => { n.placeholder = l === 'en' ? n.dataset.phEn : n.dataset.phEs; });
-    app.querySelectorAll('[data-cv]').forEach(a => a.href = l === 'en' ? 'cv-marta-gonzalez-en.pdf' : 'cv-marta-gonzalez.pdf');
+    app.querySelectorAll('[data-cv]').forEach(a => a.href = 'https://drive.google.com/file/d/1SnWHR6F5faVVuyK763XHzQF4ZpNLDShs/view?usp=sharing');
     app.querySelectorAll('.mlang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === l));
     try { localStorage.setItem('lang', l); } catch (e) {}
   };
@@ -910,6 +910,7 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
 // ---------- Pizarra de Contact ----------
 (() => {
   document.querySelectorAll('.mboard').forEach(box => {
+    const deskOnly = box.classList.contains('mcontact') ? matchMedia('(min-width: 901px)') : null;   // v210: en Contacto solo se dibuja en ordenador
     const cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
     const COLOR = '#E73B7B', HOLD = 1000, FADE = 800;          // se ve 1 s y tarda 0,8 s en apagarse
     let strokes = [], cur = null, lastT = 0, raf = 0, W = 0, H = 0, down = false;
@@ -940,8 +941,8 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
       lastT = t; box.classList.add('is-used'); if (!raf) raf = requestAnimationFrame(tick);
     };
     const onUI = e => e.target.closest && e.target.closest('a, button, .mcopy');
-    box.addEventListener('pointerdown', e => { if (onUI(e)) return; down = true; cur = null; try { box.setPointerCapture(e.pointerId); } catch (er) {} add(e); });
-    box.addEventListener('pointermove', e => { if ((e.pointerType === 'mouse' && !onUI(e)) || down) add(e); });   // con ratón basta moverlo; con el dedo, arrastrar
+    box.addEventListener('pointerdown', e => { if (onUI(e) || (deskOnly && !deskOnly.matches)) return; down = true; cur = null; try { box.setPointerCapture(e.pointerId); } catch (er) {} add(e); });
+    box.addEventListener('pointermove', e => { if (deskOnly && !deskOnly.matches) return; if ((e.pointerType === 'mouse' && !onUI(e)) || down) add(e); });   // con ratón basta moverlo; con el dedo, arrastrar
     const up = () => { down = false; cur = null; };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     box.addEventListener('pointerleave', () => { if (!down) cur = null; });
@@ -1105,4 +1106,150 @@ document.querySelector('.mtop__back')?.addEventListener('click', () => window.__
   addEventListener('load', setup); mq.addEventListener('change', setup);
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (mq.matches && (Math.abs(ul.clientWidth - W) > 2 || Math.abs(ul.clientHeight - H) > 2)) setup(); }, 200); });
   if (document.readyState === 'complete') setup();
+})();
+
+// ---------- v208: el correo y LinkedIn caen con gravedad en la tarjeta de Contacto (solo móvil) ----------
+(() => {
+  const side = document.querySelector('.mcontact'); const ul = side && side.querySelector('.mcsoc'); if (!ul) return;
+  const items = [...ul.children];
+  const mq = matchMedia('(max-width: 900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = 0.42, E = 0.15, MU = 0.5, SUB = 2;
+  let B = [], W = 0, H = 0, raf = 0, running = false, grab = null;
+  const cross = (ax, ay, bx, by) => ax * by - ay * bx;
+  const ends = b => { const c = Math.cos(b.a) * b.L, s = Math.sin(b.a) * b.L; return [b.x - c, b.y - s, b.x + c, b.y + s]; };
+  // punto más cercano entre dos segmentos
+  const closest = (p1x, p1y, q1x, q1y, p2x, p2y, q2x, q2y) => {
+    const d1x = q1x - p1x, d1y = q1y - p1y, d2x = q2x - p2x, d2y = q2y - p2y, rx = p1x - p2x, ry = p1y - p2y;
+    const a = d1x * d1x + d1y * d1y, e = d2x * d2x + d2y * d2y, f = d2x * rx + d2y * ry;
+    let s, t; const c = d1x * rx + d1y * ry, bb = d1x * d2x + d1y * d2y, den = a * e - bb * bb;
+    s = den > 1e-6 ? Math.min(1, Math.max(0, (bb * f - c * e) / den)) : 0;
+    t = (bb * s + f) / e;
+    if (t < 0) { t = 0; s = Math.min(1, Math.max(0, -c / a)); } else if (t > 1) { t = 1; s = Math.min(1, Math.max(0, (bb - c) / a)); }
+    return [p1x + d1x * s, p1y + d1y * s, p2x + d2x * t, p2y + d2y * t];
+  };
+  const impulse = (a, b, px, py, nx, ny, pen) => {   // b puede ser null (pared)
+    const rax = px - a.x, ray = py - a.y, rbx = b ? px - b.x : 0, rby = b ? py - b.y : 0;
+    const va_x = a.vx - a.w * ray, va_y = a.vy + a.w * rax;
+    const vb_x = b ? b.vx - b.w * rby : 0, vb_y = b ? b.vy + b.w * rbx : 0;
+    const rvx = vb_x - va_x, rvy = vb_y - va_y, vn = rvx * nx + rvy * ny;
+    const ia = a.im, ib = b ? b.im : 0, Ia = a.iI, Ib = b ? b.iI : 0;
+    const ran = cross(rax, ray, nx, ny), rbn = cross(rbx, rby, nx, ny);
+    const k = ia + ib + ran * ran * Ia + rbn * rbn * Ib; if (k <= 0) return;
+    if (vn < 0) {
+      const j = -(1 + E) * vn / k;
+      a.vx -= j * nx * ia; a.vy -= j * ny * ia; a.w -= ran * j * Ia;
+      if (b) { b.vx += j * nx * ib; b.vy += j * ny * ib; b.w += rbn * j * Ib; }
+      const tx = -ny, ty = nx, vt = rvx * tx + rvy * ty;
+      const rat = cross(rax, ray, tx, ty), rbt = cross(rbx, rby, tx, ty);
+      const kt = ia + ib + rat * rat * Ia + rbt * rbt * Ib;
+      let jt = -vt / kt; jt = Math.max(-MU * j, Math.min(MU * j, jt));
+      a.vx -= jt * tx * ia; a.vy -= jt * ty * ia; a.w -= rat * jt * Ia;
+      if (b) { b.vx += jt * tx * ib; b.vy += jt * ty * ib; b.w += rbt * jt * Ib; }
+    }
+    const corr = Math.max(0, pen - 0.3) * 0.5 / (ia + ib || 1);   // que no se queden metidas una en otra
+    a.x -= nx * corr * ia; a.y -= ny * corr * ia; if (b) { b.x += nx * corr * ib; b.y += ny * corr * ib; }
+  };
+  const solve = () => {
+    for (const b of B) {   // paredes: suelo, lados y techo
+      const [x1, y1, x2, y2] = ends(b);
+      for (const [px, py] of [[x1, y1], [x2, y2]]) {
+        if (py + b.r > H) impulse(b, null, px, py + b.r, 0, 1, py + b.r - H);
+        if (px - b.r < 0) impulse(b, null, px - b.r, py, -1, 0, b.r - px);
+        if (px + b.r > W) impulse(b, null, px + b.r, py, 1, 0, px + b.r - W);
+        if (b.in && py - b.r < 0) impulse(b, null, px, py - b.r, 0, -1, -(py - b.r));   // techo: no se salen por arriba
+      }
+    }
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+      const a = B[i], c = B[j];
+      if (Math.abs(a.x - c.x) > a.L + c.L + a.r + c.r || Math.abs(a.y - c.y) > a.L + c.L + a.r + c.r) continue;
+      const [ax1, ay1, ax2, ay2] = ends(a), [cx1, cy1, cx2, cy2] = ends(c);
+      const [pax, pay, pcx, pcy] = closest(ax1, ay1, ax2, ay2, cx1, cy1, cx2, cy2);
+      let dx = pcx - pax, dy = pcy - pay, d = Math.hypot(dx, dy), R = a.r + c.r;
+      if (d >= R) continue;
+      if (d < 1e-4) { dx = 0; dy = 1; d = 1e-4; }
+      const nx = dx / d, ny = dy / d;
+      impulse(a, c, pax + nx * a.r, pay + ny * a.r, nx, ny, R - d);
+    }
+  };
+  const step = () => {
+    for (let s = 0; s < SUB; s++) {
+      const g = G / SUB;
+      for (const b of B) { b.vy += g; }
+      if (grab) {   // arrastrar desde el punto donde se cogió: la píldora cuelga y gira
+        const b = grab.b, c = Math.cos(b.a), sn = Math.sin(b.a);
+        const gx = b.x + grab.lx * c - grab.ly * sn, gy = b.y + grab.lx * sn + grab.ly * c;
+        const rx = gx - b.x, ry = gy - b.y;
+        const vgx = b.vx - b.w * ry, vgy = b.vy + b.w * rx;
+        const dvx = (grab.mx - gx) * 0.25 - vgx, dvy = (grab.my - gy) * 0.25 - vgy;
+        b.vx += dvx * 0.5; b.vy += dvy * 0.5; b.w += cross(rx, ry, dvx, dvy) * b.iI / b.im * 0.25 / (rx * rx + ry * ry + 400) * 40;
+      }
+      for (let it = 0; it < 6; it++) solve();
+      for (const b of B) {
+        b.vx *= 0.998; b.vy *= 0.998; b.w *= 0.985;
+        b.x += b.vx / SUB; b.y += b.vy / SUB; b.a += b.w / SUB;
+        if (!b.in && b.y - b.r - Math.abs(Math.sin(b.a)) * b.L > 2) b.in = true;
+      }
+    }
+    for (const b of B) b.el.style.transform = `translate(${(b.x - b.hw).toFixed(1)}px,${(b.y - b.r).toFixed(1)}px) rotate(${b.a.toFixed(3)}rad)`;
+    raf = requestAnimationFrame(step);
+  };
+  const layout = () => {
+    side.classList.add('is-phys-m');
+    W = ul.clientWidth; H = ul.clientHeight;
+    B = items.map((el, i) => {
+      const w = el.offsetWidth, h = el.offsetHeight, r = h / 2, m = w * h / 1000;
+      return { el, hw: w / 2, r, L: Math.max(0, w / 2 - r), x: r + w / 2 + Math.random() * Math.max(1, W - w - 2 * r), y: -40 - i * (h + 14) - Math.random() * 30,
+               vx: (Math.random() - .5) * 2, vy: 0, a: (Math.random() - .5) * 0.8, w: (Math.random() - .5) * 0.04, im: 1 / m, iI: 1 / (m * (w * w + h * h) / 12) };
+    });
+    if (calm) {   // sin animación: dejarlas caer en un instante
+      for (let k = 0; k < 600; k++) { for (const b of B) b.vy += G; for (let it = 0; it < 6; it++) solve(); for (const b of B) { b.vx *= .9; b.vy *= .9; b.w *= .9; b.x += b.vx; b.y += b.vy; b.a += b.w; } }
+    }
+    B.forEach(b => { b.el.style.transformOrigin = `${b.hw}px ${b.r}px`; b.el.style.transform = `translate(${(b.x - b.hw).toFixed(1)}px,${(b.y - b.r).toFixed(1)}px) rotate(${b.a.toFixed(3)}rad)`; });
+  };
+  const start = () => { if (running) return; running = true; raf = requestAnimationFrame(step); };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  const local = e => { const r = ul.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // v211: en móvil ya no se arrastran con el dedo (chocaba con tocar el enlace); solo se mueven con el scroll
+  if (false) ul.addEventListener('pointerdown', e => {
+    const b = B.find(x => x.el === e.target.closest('.mcopy')); if (!b) return;
+    e.preventDefault(); b.el.setPointerCapture(e.pointerId); b.el.classList.add('is-drag');
+    const [mx, my] = local(e), c = Math.cos(-b.a), s = Math.sin(-b.a), dx = mx - b.x, dy = my - b.y;
+    grab = { b, lx: dx * c - dy * s, ly: dx * s + dy * c, mx, my, sx: e.clientX, sy: e.clientY, moved: false }; start();
+  });
+  ul.addEventListener('pointermove', e => { if (!grab) return; if (Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) > 8) grab.moved = true; [grab.mx, grab.my] = local(e); grab.my = Math.max(grab.b.r, grab.my); });
+  let dragged = 0;
+  const up = () => { if (!grab) return; grab.b.el.classList.remove('is-drag'); if (grab.moved) dragged = performance.now(); grab = null; };
+  ul.addEventListener('click', e => { if (mq.matches && performance.now() - dragged < 400) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  ul.addEventListener('pointerup', up); ul.addEventListener('pointercancel', up);
+  // al hacer scroll se zarandean, como si la tarjeta se moviera
+  let lastY = null;
+  const onScroll = e => {
+    if (!running || calm) return;
+    const el = e.target === document ? document.scrollingElement : e.target, y = el.scrollTop;
+    if (lastY !== null) { const dy = Math.max(-60, Math.min(60, y - lastY)); for (const b of B) { b.vy += dy * 0.22; b.w += (Math.random() - .5) * Math.abs(dy) * 0.004; } }
+    lastY = y;
+  };
+  document.getElementById('mapp')?.addEventListener('scroll', onScroll, { passive: true }); addEventListener('scroll', onScroll, { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(en => { if (!mq.matches) return; if (en.isIntersecting) { if (!ul.clientWidth) return; if (Math.abs(ul.clientWidth - W) > 2 || Math.abs(ul.clientHeight - H) > 2) layout(); start(); } else stop(); }));
+  const setup = () => {
+    stop();
+    if (mq.matches) { layout(); io.observe(side); }
+    else { io.unobserve(side); side.classList.remove('is-phys-m'); items.forEach(el => { el.style.transform = ''; el.style.transformOrigin = ''; }); }
+  };
+  addEventListener('load', setup); mq.addEventListener('change', setup);
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (mq.matches && (Math.abs(ul.clientWidth - W) > 2 || Math.abs(ul.clientHeight - H) > 2)) setup(); }, 200); });
+  if (document.readyState === 'complete') setup();
+})();
+
+// ---------- v213: aviso «¡Copiado!» al copiar el correo ----------
+(() => {
+  const t = document.createElement('div'); t.className = 'mtoast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t);
+  let tm = 0;
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-copy]'); if (!b) return;
+    t.textContent = document.documentElement.lang === 'en' ? 'Email copied!' : '¡Correo copiado!';
+    const r = b.getBoundingClientRect(), h = 40, x = Math.min(innerWidth - 90, Math.max(90, r.left + r.width / 2));
+    t.style.left = x + 'px'; t.style.top = (r.top - h - 8 > 64 ? r.top - h - 8 : r.bottom + 8) + 'px';
+    t.classList.add('is-on'); clearTimeout(tm); tm = setTimeout(() => t.classList.remove('is-on'), 1600);
+  });
 })();
