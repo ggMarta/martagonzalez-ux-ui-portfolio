@@ -645,7 +645,7 @@ addEventListener('load', () => { placeIntro(); goTo(Math.max(0, current), 'insta
     addEventListener('resize', () => spy());
   // datos de cada proyecto: categorías para el filtro y textos en inglés
   const META = {
-    'cuidarse-jugando': { f: 'uxr ui proto', en: 'App that helps children aged 6 to 12 with type 1 diabetes manage their treatment without feeling singled out. Master’s thesis, UX Master at UOC.' },
+    'cuidarse-jugando': { f: 'uxr ui proto', en: 'An AI research experiment: I designed an app for children with type 1 diabetes using simulated users in Gemini. Master’s thesis, UX Master at UOC.' },
     'bunny-board': { f: 'uxr ui proto', en: 'Redesign of a SaaS platform that connects agencies with the content creators they manage: from 9 sections to 6.' },
     'sione': { f: 'brand', en: 'Logo and identity for a customer-service company that works with Iberdrola, inspired by energy.' },
     'grassroots': { f: 'motion dir', en: 'Spot for the European Handball Federation, selected for its grassroots sport campaign. I was the creative director.' },
