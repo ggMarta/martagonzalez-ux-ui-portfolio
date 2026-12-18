@@ -1565,3 +1565,10 @@ html.theme-dark #mapp .mrow:hover{background:#2B2B2B !important}
 }
 .mbtn:active,.mbtn:focus-visible,html.theme-dark .mbtn:active,html.theme-dark .mbtn:focus-visible{background:#E73B7B !important;color:#fff !important}
 .mbtn:active .mbtn__ar,.mbtn:focus-visible .mbtn__ar{background:#fff !important;color:#E73B7B !important}
+
+/* v228: 4 líneas en las descripciones de las tarjetas para que quepa entera la de Cuidarse jugando */
+.mrow__d{-webkit-line-clamp:4 !important}
+html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__d{-webkit-line-clamp:4 !important}
+
+/* v229: las descripciones de las tarjetas nunca se cortan */
+.mrow__d, .pvL__ct span, html:not(.work-split) #mapp[data-screen="all"] .mview[data-view="work"] .mrow__d{display:block !important;-webkit-line-clamp:unset !important;line-clamp:unset !important;overflow:visible !important;max-height:none !important}
